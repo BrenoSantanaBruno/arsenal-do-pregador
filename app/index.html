@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal do Pregador</title>
+<meta name="description" content="Banco de esboços de pregação e Método MESA — monte qualquer mensagem em 40 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#000936; --navy-2:#00061f; --navy-3:#001172; --line:rgba(255,255,255,.10);
+  --gold:#FFCC00; --green:#25FF11; --red:#FF4747;
+  --txt:#EDF1FA; --txt-dim:#9AA8C7;
+  --card:#0A1440; --card-2:#0d1a4e;
+  --fh:'Montserrat',Helvetica,Arial,sans-serif;
+  --fb:'Roboto',Arial,Helvetica,sans-serif;
+  --nav-w:246px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--navy);color:var(--txt);font-family:var(--fb);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--fh);font-weight:800;margin:0 0 .5em;line-height:1.2}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--gold)}
+
+/* ---------- shell ---------- */
+.shell{display:flex;min-height:100vh}
+nav.side{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--navy-2);
+  border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.brand{font-family:var(--fh);font-weight:800;font-size:16px;letter-spacing:.02em;
+  padding:0 10px 18px;line-height:1.25}
+.brand span{color:var(--gold);display:block;font-size:11px;letter-spacing:.18em;
+  font-weight:700;opacity:.85;margin-top:4px}
+.navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;
+  border:0;border-radius:9px;padding:11px 12px;cursor:pointer;color:var(--txt-dim);
+  font-family:var(--fh);font-weight:700;font-size:14.5px;transition:.15s}
+.navbtn:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+.navbtn.on{background:var(--navy-3);color:#fff}
+.navbtn .ico{font-size:17px;width:22px;text-align:center;flex:0 0 22px}
+.navbtn .pill{margin-left:auto;background:var(--gold);color:#1a1200;font-size:11px;
+  font-weight:800;border-radius:20px;padding:1px 7px;min-width:20px;text-align:center}
+main{flex:1;min-width:0;padding:30px 34px 90px}
+.head{margin-bottom:22px}
+.head h1{font-size:clamp(22px,3vw,31px);margin-bottom:4px}
+.head p{color:var(--txt-dim);margin:0;font-size:15px}
+
+/* ---------- controles ---------- */
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.field{background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:10px 13px;color:var(--txt);min-width:0}
+.field:focus{outline:2px solid var(--navy-3);outline-offset:1px}
+input.field::placeholder{color:#6b7ba3}
+.search{flex:1 1 260px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt-dim);
+  border-radius:20px;padding:6px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--gold);color:var(--txt)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.btn{background:var(--green);color:#08130a;border:0;border-radius:8px;padding:11px 18px;
+  font-family:var(--fh);font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--gold);background:rgba(255,204,0,.07)}
+.btn.gold{background:var(--gold);color:#1a1200}
+.btn.sm{padding:7px 13px;font-size:13.5px}
+.btn.danger{background:transparent;border:1px solid rgba(255,71,71,.45);color:var(--red)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;
+  cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:9px;text-align:left}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);background:var(--card-2)}
+.card h3{font-size:17px;margin:0;line-height:1.28}
+.card .ref{color:var(--gold);font-size:13px;font-weight:700;font-family:var(--fh)}
+.card .cen{color:var(--txt-dim);font-size:14px;margin:0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{background:rgba(255,255,255,.07);border-radius:5px;padding:2px 8px;font-size:11.5px;
+  color:var(--txt-dim);font-weight:600}
+.tag.occ{background:rgba(255,204,0,.15);color:var(--gold)}
+.empty{text-align:center;padding:56px 20px;color:var(--txt-dim)}
+.empty b{display:block;font-family:var(--fh);font-size:18px;color:var(--txt);margin-bottom:6px}
+
+/* ---------- detalhe do esboço ---------- */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:clamp(20px,3vw,34px);max-width:840px}
+.sheet .ref{color:var(--gold);font-family:var(--fh);font-weight:800;font-size:15px;
+  letter-spacing:.04em;text-transform:uppercase}
+.sheet h2{font-size:clamp(21px,3vw,29px);margin:6px 0 16px}
+.central{background:rgba(255,204,0,.10);border-left:4px solid var(--gold);border-radius:0 9px 9px 0;
+  padding:14px 18px;margin:0 0 24px;font-size:16.5px}
+.central b{display:block;font-family:var(--fh);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.blk{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.blk>h4{font-family:var(--fh);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.blk>h4 .swap{margin-left:auto;background:none;border:1px solid var(--line);color:var(--txt-dim);
+  border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0;
+  text-transform:none;font-family:var(--fb)}
+.blk>h4 .swap:hover{border-color:var(--gold);color:var(--gold)}
+.ponto{margin-bottom:17px}
+.ponto h5{font-family:var(--fh);font-weight:800;font-size:17px;margin:0 0 5px;color:#fff}
+.ponto h5 i{color:var(--gold);font-style:normal;margin-right:7px}
+.ponto p{margin:0 0 6px;font-size:15.5px}
+.refs{display:flex;gap:6px;flex-wrap:wrap}
+.refs span{background:var(--navy-3);border-radius:5px;padding:2px 8px;font-size:12px;
+  font-weight:700;font-family:var(--fh);color:#cfe0ff}
+.nota{background:rgba(255,71,71,.10);border:1px solid rgba(255,71,71,.3);border-radius:9px;
+  padding:13px 16px;font-size:14.5px;color:#ffd9d9;margin-top:20px}
+.nota b{color:var(--red)}
+.acoes{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- MESA wizard ---------- */
+.passos{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.passo{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;cursor:pointer;transition:.15s}
+.passo.on{border-color:var(--gold);background:var(--navy-3)}
+.passo.ok{border-color:rgba(37,255,17,.4)}
+.passo b{display:block;font-family:var(--fh);font-size:24px;color:var(--gold);line-height:1}
+.passo span{font-size:12.5px;color:var(--txt-dim);font-weight:600}
+.passo.on span{color:#fff}
+.wiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:840px}
+.wiz .pergunta{background:rgba(255,204,0,.09);border-radius:9px;padding:13px 16px;margin-bottom:16px;
+  font-size:15px;color:#ffeba8}
+.wiz label{display:block;font-family:var(--fh);font-weight:700;font-size:13px;margin:16px 0 6px;
+  color:var(--txt-dim);letter-spacing:.03em}
+.wiz input,.wiz textarea,.wiz select{width:100%;background:var(--navy-2);border:1px solid var(--line);
+  border-radius:8px;padding:11px 13px;color:var(--txt);resize:vertical}
+.wiz textarea{min-height:78px;line-height:1.5}
+.wiz input:focus,.wiz textarea:focus,.wiz select:focus{outline:0;border-color:var(--gold)}
+.wiznav{display:flex;gap:9px;justify-content:space-between;margin-top:24px;padding-top:18px;
+  border-top:1px solid var(--line)}
+.sug{background:var(--navy-2);border:1px dashed var(--line);border-radius:9px;padding:13px 15px;
+  margin-top:9px;font-size:14.5px;color:var(--txt-dim)}
+.sug b{color:var(--gold);font-family:var(--fh);font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;display:block;margin-bottom:5px}
+
+/* ---------- planner ---------- */
+.semanas{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.semana{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px}
+.semana .n{font-family:var(--fh);font-weight:800;font-size:12px;color:var(--gold);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.semana .titulo{font-weight:600;font-size:15px;margin-bottom:4px;min-height:22px}
+.semana .vazia{color:#5f6f97;font-style:italic;font-size:14px}
+.semana select{width:100%;background:var(--navy-2);border:1px solid var(--line);border-radius:7px;
+  padding:8px 10px;font-size:13.5px;margin-top:8px}
+
+.aviso{background:rgba(255,71,71,.12);border:1px solid rgba(255,71,71,.4);border-radius:11px;
+  padding:14px 17px;margin-bottom:20px;font-size:14.5px;color:#ffdede;line-height:1.5}
+.aviso b{display:block;font-family:var(--fh);color:var(--red);margin-bottom:3px}
+.aviso a{color:var(--gold);font-weight:700}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);background:var(--gold);
+  color:#1a1200;font-family:var(--fh);font-weight:700;padding:13px 22px;border-radius:9px;z-index:99;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility .28s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media (max-width:860px){ .toast{bottom:86px} }
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  .shell{flex-direction:column}
+  nav.side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex:none;
+    flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50;
+    border-right:0;border-top:1px solid var(--line);overflow-x:auto}
+  .brand{display:none}
+  .navbtn{flex-direction:column;gap:3px;padding:7px 6px;font-size:10.5px;text-align:center;
+    border-radius:8px;min-width:62px}
+  .navbtn .ico{font-size:19px;width:auto}
+  .navbtn .pill{position:absolute;margin:0;transform:translate(14px,-6px)}
+  main{padding:20px 16px 96px}
+  .acoes .btn{flex:1 1 auto}
+}
+
+/* ---------- impressão ---------- */
+@media print{
+  nav.side,.acoes,.bar,.chips,.toast,.head p,.blk>h4 .swap,.no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  main{padding:0}
+  .sheet{background:#fff;border:0;padding:0;max-width:none}
+  .sheet .ref,.blk>h4,.ponto h5 i,.central b{color:#000}
+  .central{background:#f2f2f2;border-left:3px solid #000}
+  .refs span{background:#eee;color:#000}
+  .blk{border-top:1px solid #ccc}
+  .nota{background:#f7f7f7;border:1px solid #ccc;color:#000}
+  .nota b{color:#000}
+  h2,h3,h4,h5{page-break-after:avoid}
+  .ponto{page-break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="nav"></nav>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ARSENAL DO PREGADOR — bancos de apoio (aberturas, ilustrações, apelos, taxonomia) */
+window.ARSENAL_BANCOS = {
+
+TEMAS: ["Fé","Medo e ansiedade","Perdão","Família","Provação","Gratidão","Generosidade",
+"Arrependimento","Esperança","Propósito","Oração","Santidade","Serviço","Unidade",
+"Perseverança","Identidade","Graça","Amor","Morte e eternidade","Alegria"],
+
+OCASIOES: ["Funeral","Casamento","Santa Ceia","Batismo","Aniversário da igreja","Natal",
+"Páscoa","Dia das Mães","Dia dos Pais","Fim de ano","Ano novo","Culto de jovens",
+"Célula","EBD","Evangelístico","Culto de oração","Consagração de obreiros"],
+
+/* ---------------- ABERTURAS ---------------- */
+ABERTURAS: [
+{id:"a01",tipo:"Pergunta",tema:["Fé"],texto:"Quero começar com uma pergunta que talvez você nunca tenha feito em voz alta: se Deus não fizesse mais nada por você além do que já fez, ainda valeria a pena servi-lo?"},
+{id:"a02",tipo:"Cena",tema:["Medo e ansiedade"],texto:"Existe um horário em que a ansiedade tem hora marcada com a gente. Não é de manhã, não é no trânsito. É às três da madrugada, quando o teto do quarto vira tela de cinema e passa tudo aquilo que você conseguiu não pensar durante o dia."},
+{id:"a03",tipo:"Tensão",tema:["Perdão"],texto:"Eu quero que você pense agora no nome de uma pessoa. Não precisa falar. Só pensar. Aquele nome que, quando aparece, muda a temperatura do seu corpo. Guarde esse nome. Vamos voltar nele no fim."},
+{id:"a04",tipo:"História",tema:["Provação"],texto:"Todo mundo aqui tem uma data. Um dia em que a vida se dividiu em antes e depois. Você lembra da roupa que estava usando, lembra de quem te contou. E provavelmente lembra da primeira coisa que você perguntou a Deus."},
+{id:"a05",tipo:"Contraste",tema:["Graça"],texto:"Tem dois tipos de gente que sai daqui no domingo. Um sai aliviado porque se comportou bem esta semana. O outro sai aliviado porque descobriu que não precisava ter se comportado bem para ser amado. Só um dos dois entendeu o evangelho."},
+{id:"a06",tipo:"Pergunta",tema:["Propósito"],texto:"Se alguém te parasse na saída daqui e perguntasse por que você existe, quanto tempo você levaria para responder? E a resposta que viesse primeiro seria sobre o que você faz — ou sobre quem você é?"},
+{id:"a07",tipo:"Cena",tema:["Família"],texto:"A conversa mais importante que acontece na sua casa não acontece na sala. Acontece no corredor, de passagem, em quinze segundos. E é ali que seus filhos aprendem quem é Deus — não no culto de domingo."},
+{id:"a08",tipo:"Estatística",tema:["Oração"],texto:"Pesquisas com cristãos brasileiros mostram algo desconfortável: a maioria diz que oração é a prioridade da vida cristã, e a mesma maioria admite orar menos de dez minutos por dia. Existe uma distância entre o que confessamos e o que praticamos, e é sobre essa distância que eu quero falar."},
+{id:"a09",tipo:"Tensão",tema:["Santidade"],texto:"Existe uma versão sua que só você e Deus conhecem. Não é a que posta, não é a que canta no louvor. É a que aparece quando ninguém está olhando. Hoje o texto vai falar com essa versão."},
+{id:"a10",tipo:"História",tema:["Gratidão"],texto:"Reparou que a gente agradece pelo extraordinário e reclama do ordinário? Agradecemos pela cura e reclamamos do trânsito para o hospital. O texto de hoje inverte essa lógica."},
+{id:"a11",tipo:"Pergunta",tema:["Generosidade"],texto:"O que o seu extrato bancário diria sobre a sua fé se alguém o lesse sem te conhecer? Não estou falando de valor. Estou falando de direção."},
+{id:"a12",tipo:"Cena",tema:["Morte e eternidade"],texto:"Um dia vai ter uma última vez em que você vai entrar nesta igreja. Você não vai saber que é a última. Ninguém sabe. E é justamente isso que torna a mensagem de hoje urgente."},
+{id:"a13",tipo:"Contraste",tema:["Identidade"],texto:"O mundo te ensina a construir um nome. A Bíblia te ensina a receber um. E a diferença entre essas duas frases é a diferença entre uma vida exausta e uma vida em paz."},
+{id:"a14",tipo:"Tensão",tema:["Arrependimento"],texto:"Tem gente aqui que já pediu perdão a Deus pelo mesmo pecado tantas vezes que parou de pedir — não por orgulho, mas por vergonha de repetir. Este texto foi escrito para você."},
+{id:"a15",tipo:"Cena",tema:["Perseverança"],texto:"Ninguém desiste da fé numa quarta-feira de manhã tomando uma decisão consciente. A gente desiste devagar: um culto perdido, uma oração encurtada, uma Bíblia que continua fechada. É sempre lento. E é sempre silencioso."},
+{id:"a16",tipo:"Pergunta",tema:["Serviço"],texto:"Se você parasse de servir nesta igreja amanhã, quanto tempo levaria até alguém notar? A pergunta parece cruel, mas ela revela uma coisa importante sobre onde você está investindo a sua vida."},
+{id:"a17",tipo:"História",tema:["Esperança"],texto:"Existe diferença entre otimismo e esperança. Otimismo é achar que vai melhorar. Esperança é saber quem está no comando mesmo se não melhorar. Uma depende das circunstâncias. A outra sobrevive a elas."},
+{id:"a18",tipo:"Contraste",tema:["Amor"],texto:"A gente usa a mesma palavra para dizer que ama pizza e que ama a esposa. Não é à toa que estamos confusos sobre o que significa amar. O grego do Novo Testamento tinha quatro palavras. Hoje vamos olhar para a que Deus escolheu para descrever a si mesmo."},
+{id:"a19",tipo:"Cena",tema:["Unidade"],texto:"Toda igreja tem duas conversas: a que acontece no culto e a que acontece no estacionamento. E o crescimento espiritual de uma comunidade se mede pela distância entre essas duas conversas."},
+{id:"a20",tipo:"Tensão",tema:["Alegria"],texto:"É possível estar cantando aqui na frente com a mão levantada e estar quebrado por dentro. Muita gente aqui vive isso semanalmente. Hoje não vamos fingir o contrário — vamos olhar para onde a alegria bíblica realmente nasce."},
+{id:"a21",tipo:"Pergunta",tema:["Fé","Provação"],texto:"Você já reparou que Deus quase nunca responde a pergunta 'por quê?'. Ele responde outra pergunta, que a gente nem sempre teve coragem de fazer: 'onde você está nisso, Senhor?'"},
+{id:"a22",tipo:"Cena",tema:["Medo e ansiedade"],texto:"Levante a mão quem já ensaiou mentalmente uma conversa difícil que nunca aconteceu. Todo mundo. Nós somos especialistas em sofrer por antecipação — e o texto de hoje trata exatamente disso."},
+{id:"a23",tipo:"Contraste",tema:["Graça","Santidade"],texto:"Existem duas maneiras de perder Jesus: pela porta dos fundos, no pecado escancarado; e pela porta da frente, na religiosidade impecável. A segunda é mais perigosa, porque tem aplauso."},
+{id:"a24",tipo:"História",tema:["Família"],texto:"Meu maior medo como pai nunca foi que meus filhos não soubessem a doutrina certa. Meu medo é que eles a soubessem de cor e nunca tivessem visto ela funcionar dentro de casa."}
+],
+
+/* ---------------- ILUSTRAÇÕES ---------------- */
+ILUSTRACOES: [
+{id:"i01",tema:["Fé"],titulo:"A ponte no nevoeiro",texto:"Quem dirige na serra com neblina fechada só enxerga três metros à frente. Ninguém consegue ver a estrada inteira — mas dá para chegar até o fim vendo três metros de cada vez.",aplicacao:"Fé não é enxergar o plano inteiro. É dar o próximo passo com a luz que você tem."},
+{id:"i02",tema:["Medo e ansiedade"],titulo:"A bagagem de mão",texto:"Ninguém sobe num avião carregando a mala inteira no colo. Você entrega a maior parte no check-in e confia que ela vai chegar. Mas com Deus a gente faz o contrário: entrega o pequeno e carrega o pesado no colo a viagem toda.",aplicacao:"Ansiedade é insistir em carregar no colo o que já foi despachado."},
+{id:"i03",tema:["Perdão"],titulo:"O peso que você escolhe",texto:"Guardar mágoa é como carregar uma pedra no bolso para jogar em alguém que talvez nunca mais apareça. Enquanto espera, quem sente o peso o dia inteiro é você.",aplicacao:"Perdoar não é dizer que não doeu. É decidir parar de carregar a pedra."},
+{id:"i04",tema:["Provação"],titulo:"O forno do oleiro",texto:"O oleiro não coloca a peça no forno porque está bravo com ela. Coloca porque, sem os 900 graus, o barro nunca deixa de ser barro — ele racha na primeira chuva.",aplicacao:"O fogo não é castigo. É o que faz a peça servir para alguma coisa."},
+{id:"i05",tema:["Gratidão"],titulo:"A conta que ninguém pediu",texto:"Existe um tipo de cliente que só chama o garçom para reclamar. Ele janta duas horas em silêncio e só abre a boca quando o prato vem frio. Muita gente ora exatamente assim.",aplicacao:"Se Deus só ouve a sua voz quando algo dá errado, ele não está sendo tratado como Pai — está sendo tratado como serviço de atendimento."},
+{id:"i06",tema:["Generosidade"],titulo:"A mão fechada",texto:"Uma mão fechada não consegue dar nada. Mas também não consegue receber nada. É a mesma posição para as duas coisas.",aplicacao:"A avareza não bloqueia só a saída. Bloqueia a entrada."},
+{id:"i07",tema:["Arrependimento"],titulo:"O GPS que recalcula",texto:"Quando você erra a saída, o GPS não desliga nem começa a listar os seus erros. Ele diz duas palavras: 'recalculando rota'. E te leva ao destino a partir de onde você está — não de onde deveria estar.",aplicacao:"O arrependimento não te devolve ao passado. Ele te reposiciona no presente."},
+{id:"i08",tema:["Esperança"],titulo:"A âncora",texto:"A âncora não impede o barco de balançar. Ela impede o barco de ser levado. Quem está ancorado ainda sente a tempestade inteira — só não termina noutro lugar.",aplicacao:"Esperança cristã não elimina a tormenta. Garante o destino."},
+{id:"i09",tema:["Propósito"],titulo:"A peça no lugar errado",texto:"Uma chave de fenda é péssima como martelo. Não porque seja ruim, mas porque não foi feita para aquilo. Muita gente vive frustrada não por incompetência, mas por estar no lugar errado.",aplicacao:"Frustração crônica costuma ser sintoma de função, não de valor."},
+{id:"i10",tema:["Oração"],titulo:"O celular sem sinal",texto:"Ninguém culpa a operadora quando o problema é que o aparelho está no modo avião. A cobertura estava lá o tempo todo.",aplicacao:"O silêncio raramente é ausência de Deus. Costuma ser desconexão nossa."},
+{id:"i11",tema:["Santidade"],titulo:"A goteira",texto:"Nenhuma casa cai por causa de uma goteira. Ela cai porque a goteira ficou dez anos molhando a mesma viga. O estrago não foi na hora do desabamento — foi na década anterior.",aplicacao:"O pecado tolerado não derruba hoje. Ele enfraquece a estrutura para o dia em que vier vento."},
+{id:"i12",tema:["Serviço"],titulo:"O time do banco",texto:"Quem assiste ao jogo do sofá tem opinião sobre tudo e cansaço de nada. Quem entra em campo erra passe, leva falta e sai sujo — mas é o único que muda o placar.",aplicacao:"Crítica é confortável. Serviço é o que transforma a igreja."},
+{id:"i13",tema:["Unidade"],titulo:"A orquestra afinando",texto:"Antes de qualquer concerto a orquestra passa alguns minutos produzindo um som horrível. Todos tocando ao mesmo tempo, coisas diferentes. Depois, todos olham para o mesmo maestro e o barulho vira música. Os instrumentos eram os mesmos.",aplicacao:"Unidade não é todo mundo tocar a mesma nota. É todo mundo olhar para o mesmo maestro."},
+{id:"i14",tema:["Perseverança"],titulo:"O bambu chinês",texto:"O bambu passa quase cinco anos sem mostrar nada acima da terra. No quinto ano cresce mais de vinte metros em poucas semanas. Ele não cresceu em semanas — cresceu raiz durante anos.",aplicacao:"Deus costuma investir no invisível antes de liberar o visível."},
+{id:"i15",tema:["Identidade"],titulo:"A nota amassada",texto:"Uma nota de duzentos reais amassada, pisada e suja continua comprando duzentos reais de coisa. O valor nunca esteve na aparência dela. Estava em quem a emitiu.",aplicacao:"Seu valor não é definido pelo que a vida fez com você, mas por quem te criou."},
+{id:"i16",tema:["Graça"],titulo:"A conta já paga",texto:"Imagine descobrir, no fim do jantar, que alguém passou pela mesa e quitou a conta sem te avisar. Você pode insistir em pagar de novo — mas o caixa não vai aceitar. Não porque o seu dinheiro é ruim. Porque a dívida não existe mais.",aplicacao:"Tentar merecer o que já foi pago não é humildade. É recusar o presente."},
+{id:"i17",tema:["Amor"],titulo:"O amor que atravessa a sala",texto:"Amor não é sentir. Amor é atravessar a sala. É o movimento na direção de quem precisa, especialmente quando a vontade não veio junto.",aplicacao:"O amor bíblico é verbo antes de ser sentimento."},
+{id:"i18",tema:["Morte e eternidade"],titulo:"A casa de aluguel",texto:"Ninguém reforma o banheiro de um apartamento alugado que vai deixar em três meses. Mas é exatamente isso que fazemos com a vida: investimos tudo no temporário e nada no permanente.",aplicacao:"Onde você investe revela onde você acha que vai morar."},
+{id:"i19",tema:["Alegria"],titulo:"A raiz e o fruto",texto:"Quem tem uma mangueira no quintal sabe: em maio não tem manga. Mas ninguém corta a árvore em maio. A ausência de fruto na estação seca não significa que a árvore morreu.",aplicacao:"Alegria bíblica é raiz, não estação."},
+{id:"i20",tema:["Fé","Provação"],titulo:"O andaime",texto:"Ninguém constrói prédio sem andaime, e ninguém deixa o andaime depois de pronto. O que sustenta durante a obra não é a obra.",aplicacao:"Algumas coisas que Deus tira não eram o edifício. Eram o andaime."},
+{id:"i21",tema:["Família"],titulo:"A receita da avó",texto:"Ninguém aprende a cozinhar lendo o caderno de receitas da avó. Aprende ficando na cozinha com ela. O caderno guarda a informação; a convivência transmite a arte.",aplicacao:"Fé se ensina por convivência, não por instrução."},
+{id:"i22",tema:["Medo e ansiedade"],titulo:"A cadeira de balanço",texto:"Preocupação é cadeira de balanço: ocupa o dia inteiro, cansa de verdade e não leva a lugar nenhum.",aplicacao:"Ansiedade dá a sensação de estar cuidando do problema sem resolver nada dele."},
+{id:"i23",tema:["Arrependimento"],titulo:"O curativo sobre a sujeira",texto:"Colocar curativo sem lavar o machucado alivia a vista e agrava a infecção. Dói mais limpar do que cobrir — e é a única coisa que cura.",aplicacao:"Confissão é o antisséptico. Arde, e é o que impede a infecção."},
+{id:"i24",tema:["Serviço","Propósito"],titulo:"O balde no incêndio",texto:"Numa fila de baldes para apagar fogo, ninguém pergunta qual balde é o mais importante. Se um só parar, a água não chega.",aplicacao:"No corpo de Cristo não existe posição pequena. Existe fila interrompida."},
+{id:"i25",tema:["Gratidão","Provação"],titulo:"O ponto do bordado",texto:"Por trás, um bordado é um emaranhado de nós e fios soltos que não faz sentido nenhum. A gente passa a vida inteira olhando o avesso e questionando o bordador.",aplicacao:"O caos que você enxerga hoje pode ser o avesso de um desenho que você ainda não viu de frente."},
+{id:"i26",tema:["Perdão","Família"],titulo:"A dívida em moeda estrangeira",texto:"Cobrar de alguém uma dívida em uma moeda que essa pessoa não tem é condená-la a nunca pagar. Muita gente cobra dos pais um amor que eles nunca receberam para poder dar.",aplicacao:"Perdoar às vezes é aceitar que a pessoa pagou com a moeda que tinha."},
+{id:"i27",tema:["Santidade","Perseverança"],titulo:"A corrente e o elo",texto:"Uma corrente com noventa e nove elos de aço e um de plástico é uma corrente de plástico. A carga não testa a média — testa o ponto mais fraco.",aplicacao:"A área que você não entrega é a área por onde a sua vida vai ceder."},
+{id:"i28",tema:["Esperança","Morte e eternidade"],titulo:"O aeroporto",texto:"Despedida em portão de embarque dói igual à despedida em cemitério. A diferença inteira está em uma única informação: se existe ou não voo de volta.",aplicacao:"O cristão chora igual. Só não chora sem informação."},
+{id:"i29",tema:["Graça","Identidade"],titulo:"O filho na empresa do pai",texto:"O filho do dono não trabalha para virar filho. Ele trabalha porque já é. Todo funcionário faz o inverso: produz para se manter.",aplicacao:"Obediência não compra filiação. Ela decorre dela."},
+{id:"i30",tema:["Oração","Fé"],titulo:"O remédio na gaveta",texto:"Remédio na gaveta não cura ninguém, por melhor que seja a fórmula. A eficácia depende de sair da caixa.",aplicacao:"Promessa conhecida e não acionada tem o mesmo efeito de promessa desconhecida."}
+],
+
+/* ---------------- APELOS ---------------- */
+APELOS: [
+{id:"p01",tipo:"Decisão",texto:"Eu não vou pedir para você levantar a mão. Vou pedir uma coisa mais difícil: que você decida, aí onde está, entregar a direção da sua vida a Cristo. Se essa decisão está sendo tomada agora, ela é real com ou sem plateia. Mas se você quiser que a igreja caminhe com você nisso, venha à frente enquanto cantamos."},
+{id:"p02",tipo:"Reconciliação",texto:"Aquele nome que você pensou no começo da mensagem. Você não vai sair daqui e resolver tudo hoje. Mas você pode fazer uma coisa antes de dormir: mandar uma mensagem de três linhas. Não precisa ser bonita. Só precisa ser enviada."},
+{id:"p03",tipo:"Consagração",texto:"Se você reconhece que existe uma área da sua vida que você nunca entregou — e você sabe exatamente qual é, porque ela apareceu na sua cabeça enquanto eu falava — fique de pé aí onde você está. Não vamos expor ninguém. Só quero que a decisão saia do pensamento e vire postura."},
+{id:"p04",tipo:"Ação",texto:"Essa mensagem só terá servido para alguma coisa se ela mudar uma coisa concreta na sua semana. Então antes de você sair, decida qual é. Uma só. Escreve no celular agora, com data. Fé que não vira agenda costuma virar esquecimento."},
+{id:"p05",tipo:"Serviço",texto:"Existe um lugar nesta igreja que está vazio esperando por você. Não é o palco. É uma cadeira ao lado de alguém que precisa de você. Procure um líder na saída e diga uma frase: 'onde vocês estão precisando?'"},
+{id:"p06",tipo:"Restauração",texto:"Se você é dos que pararam de pedir perdão por vergonha de repetir, ouça bem: a misericórdia dele se renova a cada manhã, e você não gastou a cota. Não existe reincidência que esgote a graça. Volte hoje."},
+{id:"p07",tipo:"Família",texto:"Eu quero que você faça uma coisa esta semana que talvez nunca tenha feito: orar em voz alta com a sua família, mesmo que saia estranho, mesmo que dure quarenta segundos. Sua casa não precisa de um pregador. Precisa de alguém que comece."},
+{id:"p08",tipo:"Decisão",texto:"Existe uma diferença entre saber de Jesus e conhecer Jesus. Muita gente aqui foi criada na igreja e nunca cruzou essa linha. Se hoje você percebeu que está desse lado, essa percepção é o próprio chamado. Não deixe passar."},
+{id:"p09",tipo:"Entrega",texto:"Eu vou fazer uma pausa de sessenta segundos. Ninguém vai falar, ninguém vai cantar. Use esse minuto para dizer a Deus, em silêncio, a coisa que você veio carregando e ainda não teve coragem de nomear. Ele já sabe. Falta você admitir."},
+{id:"p10",tipo:"Compromisso",texto:"Não me interessa a emoção deste momento. Interessa o que você vai fazer na terça-feira. Então escolha: qual é o primeiro passo pequeno, concreto e possível que você dá até terça? Comece por ele. Deus se move em cima do primeiro passo, não da intenção."},
+{id:"p11",tipo:"Gratidão",texto:"Antes de sairmos, quero que você se lembre de uma coisa específica pela qual não agradeceu ainda. Não a genérica. A específica. Agradeça agora, em voz baixa, no seu lugar. Gratidão nomeada muda a temperatura de uma semana inteira."},
+{id:"p12",tipo:"Evangelístico",texto:"Se você veio hoje trazido por alguém e passou a mensagem inteira achando que eu estava falando com você — eu não estava. Mas Deus estava. E ele não trouxe você até aqui por acaso. Fique depois do culto, tem gente pronta para conversar sem julgar."}
+]
+};
+
+</script>
+<script>
+/* ARSENAL DO PREGADOR — esboços parte A: ocasiões */
+window.ARSENAL_ESBOCOS_A = [
+{id:"e001",titulo:"A esperança que muda o choro",texto:"1 Tessalonicenses 4:13-18",livro:"1 Tessalonicenses",testamento:"NT",temas:["Esperança","Morte e eternidade"],ocasioes:["Funeral"],duracao:20,
+ abertura:"a17",ilustracao:"i28",apelo:"p09",
+ mensagemCentral:"O cristão não é proibido de chorar; é impedido de chorar sem esperança.",
+ pontos:[
+  {t:"Paulo autoriza a dor",d:"O texto não diz 'não vos entristeçais'. Diz 'não vos entristeçais como os que não têm esperança'. A fé não anestesia o luto — ela lhe dá destino. Quem exige de um enlutado que não chore está pedindo algo que a própria Escritura não pede.",refs:["João 11:35","Romanos 12:15"]},
+  {t:"A morte foi rebaixada a sono",d:"Paulo usa a palavra 'dormem' de propósito. Sono pressupõe despertar. O que mudou não foi a dor da separação, foi a natureza dela: virou temporária.",refs:["João 11:11","1 Coríntios 15:20"]},
+  {t:"O reencontro tem hora marcada",d:"O texto termina com uma promessa de reunião, não de conformação. 'Estaremos para sempre com o Senhor' — e, portanto, uns com os outros. Por isso Paulo manda consolar uns aos outros com estas palavras: elas são informação, não sentimento.",refs:["1 Tessalonicenses 4:17","João 14:1-3"]}],
+ nota:"Em funeral, encurte tudo. Fale 12 a 15 minutos, cite o nome da pessoa pelo menos três vezes e não use o púlpito para pressionar a família."},
+
+{id:"e002",titulo:"O vale tem um Pastor dentro",texto:"Salmo 23",livro:"Salmos",testamento:"AT",temas:["Provação","Esperança","Morte e eternidade"],ocasioes:["Funeral"],duracao:18,
+ abertura:"a04",ilustracao:"i08",apelo:"p09",
+ mensagemCentral:"Davi não diz que Deus tira o vale; diz que Ele atravessa o vale junto.",
+ pontos:[
+  {t:"É vale, e é sombra",d:"O texto não promete rota alternativa. Promete companhia dentro da rota. Repare que o salmo muda de terceira para segunda pessoa exatamente no versículo do vale: até ali Davi fala sobre Deus, dali em diante fala com Deus.",refs:["Salmo 23:4","Isaías 43:2"]},
+  {t:"A vara e o cajado consolam",d:"São dois instrumentos: um defende, outro resgata. O consolo bíblico não é a ausência de perigo — é a presença de quem tem autoridade sobre ele.",refs:["Salmo 23:4","João 10:11"]},
+  {t:"A mesa é posta na frente do inimigo",d:"Deus não espera o problema acabar para abençoar. Ele serve a mesa no meio do cerco. Muitas famílias experimentam o cuidado de Deus com mais nitidez no pior mês da vida do que em dez anos bons.",refs:["Salmo 23:5","2 Coríntios 12:9"]}],
+ nota:"Esboço seguro quando você não conhece a fé do falecido: fala do Deus que consola, sem afirmar destino eterno de ninguém."},
+
+{id:"e003",titulo:"Eu irei a ele",texto:"2 Samuel 12:15-23",livro:"2 Samuel",testamento:"AT",temas:["Esperança","Provação","Família"],ocasioes:["Funeral"],duracao:16,
+ abertura:"a04",ilustracao:"i28",apelo:"p09",
+ mensagemCentral:"Diante da perda de uma criança, Davi não recebe explicação — recebe direção.",
+ pontos:[
+  {t:"Davi lutou enquanto havia luta",d:"Sete dias de jejum e chão. Ninguém deve se envergonhar de ter clamado com toda força. Orar pedindo milagre não é falta de fé quando o milagre não vem.",refs:["2 Samuel 12:16"]},
+  {t:"Davi levantou quando a luta acabou",d:"O gesto de se levantar, lavar-se e adorar escandalizou os servos. Adorar depois da perda não é concordar com ela — é reconhecer que Deus continua sendo Deus depois dela.",refs:["2 Samuel 12:20","Jó 1:20"]},
+  {t:"A frase que sustenta tudo",d:"'Eu irei a ele, porém ele não voltará para mim.' Davi troca a pergunta 'por quê?' pela certeza do reencontro. É a única frase que uma família precisa levar para casa hoje.",refs:["2 Samuel 12:23","Marcos 10:14"]}],
+ nota:"Para funeral de criança. Fale pouco, nunca diga 'Deus precisava de mais um anjo', e ofereça presença em vez de teologia."},
+
+{id:"e004",titulo:"O cordão de três dobras",texto:"Eclesiastes 4:9-12",livro:"Eclesiastes",testamento:"AT",temas:["Amor","Família","Unidade"],ocasioes:["Casamento"],duracao:15,
+ abertura:"a18",ilustracao:"i13",apelo:"p10",
+ mensagemCentral:"Um casamento não se sustenta por dois; se sustenta por dois amarrados a um terceiro.",
+ pontos:[
+  {t:"Melhor dois do que um: a companhia",d:"Salomão começa pelo prático — colheita, calor, defesa. Casamento é, antes de romance, sociedade de socorro mútuo. Quem casa esperando só sentimento se assusta na primeira estação seca.",refs:["Eclesiastes 4:9","Gênesis 2:18"]},
+  {t:"Se um cair, o outro levanta",d:"O texto pressupõe queda. Não diz 'se um cair', como hipótese remota; assume o tropeço como parte do trajeto. O voto de vocês não é a promessa de nunca cair — é a promessa de estender a mão.",refs:["Eclesiastes 4:10","Gálatas 6:2"]},
+  {t:"O terceiro fio",d:"Dois fios torcidos ainda arrebentam sob carga. O terceiro muda a resistência inteira. Quando Cristo é o terceiro fio, a tensão que romperia o casal passa a ser distribuída.",refs:["Eclesiastes 4:12","Salmo 127:1"]}],
+ nota:"Casamento: 10 a 12 minutos, no máximo. Olhe para os noivos, não para a plateia, e use o nome dos dois."},
+
+{id:"e005",titulo:"O casamento não é sobre vocês",texto:"Efésios 5:22-33",livro:"Efésios",testamento:"NT",temas:["Amor","Família","Propósito"],ocasioes:["Casamento"],duracao:16,
+ abertura:"a18",ilustracao:"i17",apelo:"p10",
+ mensagemCentral:"O casamento cristão é uma parábola encarnada: existe para mostrar ao mundo como Cristo ama a igreja.",
+ pontos:[
+  {t:"A submissão mútua vem antes",d:"O versículo 21 governa tudo o que vem depois: 'sujeitando-vos uns aos outros no temor de Cristo'. Qualquer leitura que transforme esse texto em hierarquia de poder ignora a frase que abre o parágrafo.",refs:["Efésios 5:21"]},
+  {t:"O amor tem medida definida",d:"Paulo não manda amar 'muito'. Manda amar 'como Cristo amou a igreja e a si mesmo se entregou'. A medida do amor conjugal é a cruz — entrega, não conveniência.",refs:["Efésios 5:25","João 15:13"]},
+  {t:"O mistério aponta para fora",d:"Paulo revela o alvo: 'falo com respeito a Cristo e à igreja'. O casamento de vocês vai pregar todo dia, com ou sem palavras, para filhos, vizinhos e colegas.",refs:["Efésios 5:32","Mateus 5:16"]}]},
+
+{id:"e006",titulo:"Façam isto em memória de mim",texto:"1 Coríntios 11:23-26",livro:"1 Coríntios",testamento:"NT",temas:["Graça","Gratidão","Santidade"],ocasioes:["Santa Ceia"],duracao:14,
+ abertura:"a05",ilustracao:"i16",apelo:"p09",
+ mensagemCentral:"A Ceia é memória, exame e anúncio — três movimentos numa única mesa.",
+ pontos:[
+  {t:"Memória: olhar para trás",d:"'Em memória de mim.' A mesa existe porque somos esquecidos por natureza. Não esquecemos os fatos — esquecemos o custo. A Ceia devolve o preço à nossa consciência.",refs:["1 Coríntios 11:24","Lucas 22:19"]},
+  {t:"Exame: olhar para dentro",d:"Paulo manda examinar-se, não julgar-se indigno. Ninguém é digno da mesa; a indignidade que ele condena é a de participar sem discernir o corpo — sem se importar com o irmão ao lado.",refs:["1 Coríntios 11:28-29","Mateus 5:23-24"]},
+  {t:"Anúncio: olhar para frente",d:"'Anunciais a morte do Senhor até que ele venha.' A Ceia tem prazo de validade. Existe um dia em que ela acaba, porque a espera acaba.",refs:["1 Coríntios 11:26","Apocalipse 19:9"]}],
+ nota:"Mensagem de Ceia funciona melhor curta e sóbria. Deixe o silêncio trabalhar entre os pontos."},
+
+{id:"e007",titulo:"A mesa que ele desejou",texto:"Lucas 22:14-20",livro:"Lucas",testamento:"NT",temas:["Amor","Graça"],ocasioes:["Santa Ceia"],duracao:14,
+ abertura:"a05",ilustracao:"i16",apelo:"p09",
+ mensagemCentral:"Jesus desejou ardentemente comer aquela ceia sabendo exatamente quem estava à mesa.",
+ pontos:[
+  {t:"Ele desejou a mesa",d:"'Desejei ardentemente comer convosco esta páscoa.' Não foi resignação, foi vontade. Deus não nos tolera à mesa dele — Ele nos quer ali.",refs:["Lucas 22:15"]},
+  {t:"Ele sabia quem estava ali",d:"À mesa havia quem negaria, quem trairia e quem fugiria. Ele partiu o pão para todos assim mesmo. Se a mesa dependesse do desempenho dos convidados, ninguém teria comido naquela noite.",refs:["Lucas 22:21-23","Lucas 22:34"]},
+  {t:"Ele apontou para a nova aliança",d:"'Este cálice é a nova aliança no meu sangue.' A aliança antiga dependia da fidelidade do povo; a nova depende da fidelidade dele. É por isso que ela dura.",refs:["Jeremias 31:31-34","Hebreus 8:6"]}]},
+
+{id:"e008",titulo:"Sepultado e ressuscitado",texto:"Romanos 6:1-11",livro:"Romanos",testamento:"NT",temas:["Identidade","Santidade","Graça"],ocasioes:["Batismo"],duracao:18,
+ abertura:"a13",ilustracao:"i29",apelo:"p03",
+ mensagemCentral:"O batismo não melhora a vida antiga; ele declara publicamente que ela foi enterrada.",
+ pontos:[
+  {t:"O batismo declara uma morte",d:"Paulo não fala de reforma, fala de sepultamento. Ninguém enterra o que ainda quer usar. A água encena o fim de uma identidade.",refs:["Romanos 6:3-4","Gálatas 2:20"]},
+  {t:"O batismo declara uma ressurreição",d:"'Para que vivamos em novidade de vida.' Novidade não é a versão melhorada do velho — é vida de outra fonte. O que sai da água não é a mesma pessoa mais motivada.",refs:["Romanos 6:4","2 Coríntios 5:17"]},
+  {t:"O batismo declara um senhorio",d:"'Considerai-vos mortos para o pecado e vivos para Deus.' A palavra é 'considerai' — um ato de fé sobre algo já verdadeiro. Você não obedece para se tornar; obedece porque já é.",refs:["Romanos 6:11","Colossenses 3:3"]}]},
+
+{id:"e009",titulo:"Aquele que começou vai completar",texto:"Filipenses 1:3-6",livro:"Filipenses",testamento:"NT",temas:["Gratidão","Esperança","Unidade"],ocasioes:["Aniversário da igreja"],duracao:22,
+ abertura:"a10",ilustracao:"i14",apelo:"p11",
+ mensagemCentral:"A história desta igreja é a história da fidelidade de Deus, não da competência de gente.",
+ pontos:[
+  {t:"Memória agradecida",d:"Paulo começa lembrando. Toda igreja saudável cultiva memória: quem orou nos anos difíceis, quem sustentou quando não havia estrutura. Igreja que esquece a própria história repete os próprios erros.",refs:["Filipenses 1:3","Salmo 77:11"]},
+  {t:"Comunhão que custa",d:"'Pela vossa cooperação no evangelho desde o primeiro dia.' A palavra é koinonia — sociedade, não simpatia. Eles bancaram a obra com dinheiro e reputação.",refs:["Filipenses 1:5","Filipenses 4:15-16"]},
+  {t:"Confiança no acabamento",d:"'Aquele que começou boa obra em vós há de completá-la.' A obra não é nossa; nós somos a obra. Isso muda o modo como olhamos para o que ainda falta nesta casa.",refs:["Filipenses 1:6","Hebreus 12:2"]}]},
+
+{id:"e010",titulo:"Deus escolheu a manjedoura",texto:"Lucas 2:1-14",livro:"Lucas",testamento:"NT",temas:["Graça","Esperança","Identidade"],ocasioes:["Natal","Evangelístico"],duracao:22,
+ abertura:"a05",ilustracao:"i15",apelo:"p08",
+ mensagemCentral:"O modo como Deus entrou no mundo já é a mensagem que Ele veio pregar.",
+ pontos:[
+  {t:"Ele escolheu o lugar errado",d:"Lucas faz questão de citar César Augusto e Quirino — o poder do mundo — para em seguida colocar o Rei numa estrebaria. Deus não nasce onde o mundo procuraria.",refs:["Lucas 2:1-7","1 Coríntios 1:27"]},
+  {t:"Ele escolheu as pessoas erradas",d:"O anúncio não foi ao templo, foi ao campo. Pastores eram testemunhas desqualificadas juridicamente na época. O primeiro púlpito do evangelho foi ocupado por gente que ninguém ouviria.",refs:["Lucas 2:8-12"]},
+  {t:"Ele escolheu descer",d:"'Achareis o menino envolto em faixas.' O sinal dado pelo anjo é a fragilidade. Deus se fez alcançável antes de se fazer admirável.",refs:["Lucas 2:12","Filipenses 2:6-8"]}]},
+
+{id:"e011",titulo:"O Verbo armou tenda entre nós",texto:"João 1:1-14",livro:"João",testamento:"NT",temas:["Graça","Identidade","Amor"],ocasioes:["Natal"],duracao:24,
+ abertura:"a13",ilustracao:"i16",apelo:"p08",
+ mensagemCentral:"O Natal é a notícia de que o Deus eterno passou a ter endereço.",
+ pontos:[
+  {t:"Antes do presépio havia eternidade",d:"João não começa em Belém, começa 'no princípio'. O bebê da manjedoura não passou a existir naquela noite — Ele passou a ser visível.",refs:["João 1:1-3","Colossenses 1:16-17"]},
+  {t:"Ele habitou entre nós",d:"O verbo grego é 'armou tenda'. Deus não fez uma visita protocolar: montou acampamento no meio da bagunça humana, com poeira e vizinhos.",refs:["João 1:14","Êxodo 25:8"]},
+  {t:"Aos que o receberam, deu autoridade",d:"O texto separa dois grupos: os que não o receberam e os que receberam. A diferença entre eles não é mérito, é acolhimento. E o resultado é filiação.",refs:["João 1:11-12","Romanos 8:15"]}]},
+
+{id:"e012",titulo:"Por que buscais o vivente entre os mortos",texto:"Lucas 24:1-12",livro:"Lucas",testamento:"NT",temas:["Esperança","Fé"],ocasioes:["Páscoa"],duracao:22,
+ abertura:"a17",ilustracao:"i28",apelo:"p08",
+ mensagemCentral:"A ressurreição não corrigiu o fim da história; corrigiu o lugar onde estávamos procurando.",
+ pontos:[
+  {t:"Elas foram fazer a coisa certa no lugar errado",d:"As mulheres levavam especiarias — devoção real, endereçada a um cadáver. Muita gente ainda hoje é sincera e devota diante de um Cristo que trata como morto.",refs:["Lucas 24:1","Lucas 24:5"]},
+  {t:"A pergunta reposiciona a fé",d:"'Por que buscais o vivente entre os mortos?' O anjo não repreende a dor delas, repreende o endereço. A ressurreição muda onde se procura por Deus.",refs:["Lucas 24:5-6"]},
+  {t:"Lembrai-vos do que ele vos falou",d:"A ordem não foi 'creiam num fato novo', foi 'lembrem-se do que já ouviram'. Ele havia avisado três vezes. A dor tinha apagado a promessa.",refs:["Lucas 24:6-8","Lucas 18:31-33"]}]},
+
+{id:"e013",titulo:"Se Cristo não ressuscitou",texto:"1 Coríntios 15:12-22",livro:"1 Coríntios",testamento:"NT",temas:["Fé","Esperança","Morte e eternidade"],ocasioes:["Páscoa"],duracao:24,
+ abertura:"a12",ilustracao:"i28",apelo:"p08",
+ mensagemCentral:"Paulo aposta o cristianismo inteiro num único fato histórico e verificável.",
+ pontos:[
+  {t:"A honestidade de Paulo",d:"Ele constrói o argumento contrário com todas as letras: 'se Cristo não ressuscitou, é vã a nossa pregação e vã também a vossa fé'. Nenhuma outra religião coloca a própria validade numa única alegação factual.",refs:["1 Coríntios 15:14","1 Coríntios 15:17"]},
+  {t:"O que estaria em jogo",d:"Sem ressurreição: pregação vazia, fé inútil, pecados não perdoados, mortos perdidos e cristãos dignos de pena. Paulo não oferece consolo simbólico — ou aconteceu, ou não vale nada.",refs:["1 Coríntios 15:17-19"]},
+  {t:"Mas de fato ressuscitou",d:"'Mas de fato Cristo ressuscitou, primícias dos que dormem.' Primícias é termo de colheita: a primeira parte garante o restante. A ressurreição dele é a promessa da nossa.",refs:["1 Coríntios 15:20-22","Romanos 8:11"]}]},
+
+{id:"e014",titulo:"Força e dignidade são o vestido dela",texto:"Provérbios 31:25-30",livro:"Provérbios",testamento:"AT",temas:["Família","Identidade","Gratidão"],ocasioes:["Dia das Mães"],duracao:20,
+ abertura:"a07",ilustracao:"i21",apelo:"p07",
+ mensagemCentral:"A Bíblia honra a mãe pela solidez do caráter, não pela perfeição do desempenho.",
+ pontos:[
+  {t:"Ela se veste de força, não de aparência",d:"O texto escolhe força e dignidade como roupa. Não é sobre dar conta de tudo — é sobre firmeza que sustenta uma casa quando tudo balança.",refs:["Provérbios 31:25"]},
+  {t:"Ela ri do futuro",d:"'Ri-se do dia de amanhã.' Não é ingenuidade, é confiança. Muitas mães aqui carregam medo do futuro dos filhos como se fossem as últimas responsáveis por eles.",refs:["Provérbios 31:25","Mateus 6:34"]},
+  {t:"A honra vem de casa",d:"São os filhos e o marido que se levantam para chamá-la bem-aventurada. A validação que a Escritura destaca é doméstica, não pública.",refs:["Provérbios 31:28-30"]}],
+ nota:"Cuidado pastoral: há mulheres que perderam filhos, que não puderam ter filhos e que tiveram mães ausentes. Nomeie isso no início — em uma frase — e a mensagem alcança a igreja inteira."},
+
+{id:"e015",titulo:"A fé que morou primeiro nelas",texto:"2 Timóteo 1:3-7",livro:"2 Timóteo",testamento:"NT",temas:["Família","Fé","Identidade"],ocasioes:["Dia das Mães"],duracao:18,
+ abertura:"a24",ilustracao:"i21",apelo:"p07",
+ mensagemCentral:"A fé de Timóteo teve endereço antes de ter ministério: começou na sala de casa.",
+ pontos:[
+  {t:"Uma fé com genealogia",d:"Paulo cita Loide e Eunice pelo nome. O apóstolo mais influente da história atribui a formação de seu principal discípulo a duas mulheres da família.",refs:["2 Timóteo 1:5","2 Timóteo 3:15"]},
+  {t:"Uma fé que se transmite, não se herda",d:"'Habitou primeiro' — a fé passou de geração a geração porque foi vivida diante delas, não porque foi imposta. Ninguém herda salvação; herda-se exposição.",refs:["Deuteronômio 6:6-7"]},
+  {t:"Uma fé que precisa ser reacesa",d:"Paulo manda Timóteo reavivar o dom. Mesmo a melhor formação materna não dispensa a decisão pessoal do filho adulto.",refs:["2 Timóteo 1:6-7"]}]},
+
+{id:"e016",titulo:"O que se ensina no caminho",texto:"Deuteronômio 6:4-9",livro:"Deuteronômio",testamento:"AT",temas:["Família","Propósito"],ocasioes:["Dia dos Pais"],duracao:20,
+ abertura:"a07",ilustracao:"i21",apelo:"p07",
+ mensagemCentral:"Deus não pediu ao pai que fizesse um culto em casa; pediu que transformasse a casa inteira em aula.",
+ pontos:[
+  {t:"Primeiro no seu coração",d:"'Estas palavras estarão no teu coração' vem antes de 'as ensinarás a teus filhos'. A ordem é irreversível: ninguém transmite o que não possui.",refs:["Deuteronômio 6:6"]},
+  {t:"Depois nas horas comuns",d:"Assentado em casa, andando pelo caminho, ao deitar e ao levantar. Deus escolheu os quatro momentos mais banais do dia. A formação espiritual acontece no trajeto da escola, não no púlpito.",refs:["Deuteronômio 6:7"]},
+  {t:"Por fim, visível",d:"Sinal nas mãos, frontal entre os olhos, escrito nos umbrais. A fé do pai precisa ser vista, não deduzida.",refs:["Deuteronômio 6:8-9","Josué 24:15"]}],
+ nota:"Alcance também os homens que não tiveram pai presente e os que sentem que já falharam. Uma frase de graça no meio evita que metade da igreja saia condenada."},
+
+{id:"e017",titulo:"O pai que correu",texto:"Lucas 15:11-24",livro:"Lucas",testamento:"NT",temas:["Graça","Família","Arrependimento"],ocasioes:["Dia dos Pais","Evangelístico"],duracao:22,
+ abertura:"a14",ilustracao:"i29",apelo:"p06",
+ mensagemCentral:"A parábola não é sobre o filho que voltou, é sobre o pai que nunca parou de olhar a estrada.",
+ pontos:[
+  {t:"O pai deu liberdade sabendo o custo",d:"Ele repartiu os bens sem discurso. Amor que não permite escolha é controle. E o pai bancou a dor de ver o filho ir.",refs:["Lucas 15:12"]},
+  {t:"O pai viu de longe e correu",d:"'Quando ainda estava longe, seu pai o viu.' Só vê de longe quem estava olhando. E um patriarca judeu correndo era vexame público — o pai absorveu a vergonha do filho no meio da rua.",refs:["Lucas 15:20"]},
+  {t:"O pai interrompeu o discurso ensaiado",d:"O filho tinha preparado uma proposta de emprego. O pai não deixou terminar: manda trazer roupa, anel e sandálias — restaura a filiação antes de discutir mérito.",refs:["Lucas 15:21-24","Romanos 5:8"]}]},
+
+{id:"e018",titulo:"Ensina-nos a contar os nossos dias",texto:"Salmo 90:1-12",livro:"Salmos",testamento:"AT",temas:["Propósito","Morte e eternidade","Gratidão"],ocasioes:["Fim de ano"],duracao:20,
+ abertura:"a12",ilustracao:"i18",apelo:"p04",
+ mensagemCentral:"Sabedoria não é saber quantos dias restam, é saber o que fazer com os que vieram.",
+ pontos:[
+  {t:"Deus é a única morada permanente",d:"'Senhor, tu tens sido o nosso refúgio de geração em geração.' Moisés escreve isso no deserto, sem casa fixa. Quem entende isso não confunde estabilidade com endereço.",refs:["Salmo 90:1-2"]},
+  {t:"A vida é curta e isso é informação útil",d:"Setenta anos, oitenta se houver vigor, e 'passam voando'. A brevidade não é motivo de desespero; é dado de planejamento.",refs:["Salmo 90:10","Tiago 4:14"]},
+  {t:"Contar dias produz coração sábio",d:"O pedido não é por mais dias, é por melhor uso. Faça a conta: se você tem 40 anos, restam cerca de 2 mil domingos. Isso muda a agenda de janeiro.",refs:["Salmo 90:12","Efésios 5:15-16"]}]},
+
+{id:"e019",titulo:"Eis que faço coisa nova",texto:"Isaías 43:16-21",livro:"Isaías",testamento:"AT",temas:["Esperança","Fé","Propósito"],ocasioes:["Ano novo"],duracao:20,
+ abertura:"a17",ilustracao:"i07",apelo:"p10",
+ mensagemCentral:"Deus manda parar de olhar o retrovisor não porque o passado foi ruim, mas porque o novo já está brotando.",
+ pontos:[
+  {t:"Ele lembra o que já fez",d:"O texto começa recordando o mar Vermelho. Deus estabelece credibilidade antes de pedir confiança. Antes de esperar algo novo, revise o histórico.",refs:["Isaías 43:16-17","Salmo 77:11"]},
+  {t:"Ele proíbe morar no que passou",d:"'Não vos lembreis das coisas passadas.' É o mesmo Deus que acabou de citá-las. Lembrar para agradecer é adoração; lembrar para morar é prisão.",refs:["Isaías 43:18","Filipenses 3:13"]},
+  {t:"Ele já iniciou o novo",d:"'Agora mesmo vai surgindo; não o percebeis?' A pergunta sugere que a coisa nova já começou e passa despercebida. Caminho no deserto e rios na solidão — em lugar improvável.",refs:["Isaías 43:19"]}]},
+
+{id:"e020",titulo:"Ninguém despreze a tua mocidade",texto:"1 Timóteo 4:12-16",livro:"1 Timóteo",testamento:"NT",temas:["Identidade","Propósito","Santidade"],ocasioes:["Culto de jovens"],duracao:20,
+ abertura:"a13",ilustracao:"i27",apelo:"p10",
+ mensagemCentral:"Paulo não manda o jovem exigir respeito; manda produzir as evidências que tornam o desprezo insustentável.",
+ pontos:[
+  {t:"A idade não te desqualifica",d:"'Ninguém despreze a tua mocidade.' Timóteo pastoreava Éfeso ainda jovem. Deus nunca tratou juventude como sala de espera.",refs:["1 Timóteo 4:12","Jeremias 1:6-8"]},
+  {t:"Cinco áreas de prova",d:"Palavra, procedimento, amor, fé e pureza. Paulo lista exatamente as cinco áreas em que um jovem é normalmente subestimado — e manda que sejam justamente as suas credenciais.",refs:["1 Timóteo 4:12"]},
+  {t:"Progresso que se vê",d:"'Para que o teu progresso a todos seja manifesto.' Não é perfeição instantânea, é trajetória visível. O que convence não é o discurso do jovem, é a curva dele em dois anos.",refs:["1 Timóteo 4:15-16"]}]},
+
+{id:"e021",titulo:"A conversa da madrugada",texto:"João 3:1-16",livro:"João",testamento:"NT",temas:["Graça","Identidade","Arrependimento"],ocasioes:["Evangelístico"],duracao:24,
+ abertura:"a23",ilustracao:"i29",apelo:"p08",
+ mensagemCentral:"O homem mais religioso de Israel descobriu que religião não o colocaria no Reino.",
+ pontos:[
+  {t:"Nicodemos tinha tudo, menos vida",d:"Fariseu, príncipe dos judeus, mestre em Israel. Se currículo salvasse, ele não precisaria daquela conversa às escondidas.",refs:["João 3:1-2","Filipenses 3:4-8"]},
+  {t:"Jesus não elogia, ele reposiciona",d:"Nicodemos abre com um elogio teológico e Jesus responde com um corte: 'se alguém não nascer de novo, não pode ver o reino'. Não é melhoria de conduta, é novo nascimento.",refs:["João 3:3-7","Ezequiel 36:26"]},
+  {t:"O olhar que salva",d:"Jesus usa a serpente de bronze: o povo não foi curado por esforço, mas por olhar. A salvação é recebida, não conquistada.",refs:["João 3:14-16","Números 21:8-9"]}]},
+
+{id:"e022",titulo:"A oração do justo pode muito",texto:"Tiago 5:13-18",livro:"Tiago",testamento:"NT",temas:["Oração","Fé","Unidade"],ocasioes:["Culto de oração"],duracao:20,
+ abertura:"a08",ilustracao:"i30",apelo:"p09",
+ mensagemCentral:"Tiago aterrissa a oração: para cada estado da alma existe uma resposta concreta.",
+ pontos:[
+  {t:"Uma oração para cada estado",d:"Aflito? Ore. Alegre? Cante. Doente? Chame os presbíteros. Tiago não deixa nenhuma condição emocional sem endereço prático.",refs:["Tiago 5:13-14"]},
+  {t:"Confissão antes de cura",d:"'Confessai as vossas culpas uns aos outros e orai uns pelos outros, para serdes curados.' A cura aparece ligada à transparência entre irmãos, não só ao pedido individual.",refs:["Tiago 5:16","Provérbios 28:13"]},
+  {t:"Elias era gente como nós",d:"Tiago escolhe o profeta mais espetacular do AT e faz questão de dizer que ele era 'homem sujeito aos mesmos sentimentos que nós'. Tira toda desculpa de quem se acha pequeno demais.",refs:["Tiago 5:17-18","1 Reis 18:41-45"]}]},
+
+{id:"e023",titulo:"Escolhei entre vós",texto:"Atos 6:1-7",livro:"Atos",testamento:"NT",temas:["Serviço","Unidade","Propósito"],ocasioes:["Consagração de obreiros"],duracao:20,
+ abertura:"a16",ilustracao:"i24",apelo:"p05",
+ mensagemCentral:"A igreja não criou cargos para resolver política interna; criou função para resolver gente esquecida.",
+ pontos:[
+  {t:"O problema era real e mal resolvido",d:"As viúvas gregas estavam sendo esquecidas na distribuição diária. A primeira crise administrativa da igreja nasceu de um grupo invisível. Ministério começa onde alguém está sendo deixado de fora.",refs:["Atos 6:1"]},
+  {t:"Os critérios eram de caráter",d:"Boa reputação, cheios do Espírito e de sabedoria. Nenhum critério de habilidade técnica para uma função que era, na prática, logística de alimentos.",refs:["Atos 6:3","1 Timóteo 3:8-10"]},
+  {t:"O resultado foi crescimento",d:"'Crescia a palavra de Deus, e em Jerusalém se multiplicava o número dos discípulos.' Delegar não diminuiu o ministério — multiplicou.",refs:["Atos 6:7","Êxodo 18:17-23"]}]},
+
+{id:"e024",titulo:"Quanto a mim e à minha casa",texto:"Josué 24:14-18",livro:"Josué",testamento:"AT",temas:["Família","Fé","Propósito"],ocasioes:["Dia dos Pais","Consagração de obreiros"],duracao:20,
+ abertura:"a24",ilustracao:"i21",apelo:"p03",
+ mensagemCentral:"Josué não convocou a casa para uma votação; anunciou uma decisão que já estava tomada.",
+ pontos:[
+  {t:"Escolhei hoje",d:"A neutralidade não estava no cardápio. Josué apresenta opções reais — os deuses do outro lado do rio, os deuses dos amorreus — e exige decisão datada.",refs:["Josué 24:15","1 Reis 18:21"]},
+  {t:"Eu e minha casa",d:"Ele fala primeiro por si e depois pela casa. Nenhum pai lidera a família para um lugar onde ele mesmo não foi.",refs:["Josué 24:15"]},
+  {t:"Serviremos ao Senhor",d:"O verbo é serviço, não sentimento. Casa cristã não é a que fala de Deus; é a que serve a Deus com agenda, dinheiro e tempo.",refs:["Josué 24:15","Romanos 12:1"]}]}
+];
+
+</script>
+<script>
+/* ARSENAL DO PREGADOR — esboços parte B: temas e expositivos */
+window.ARSENAL_ESBOCOS_B = [
+{id:"e025",titulo:"A fé é o firme fundamento",texto:"Hebreus 11:1-6",livro:"Hebreus",testamento:"NT",temas:["Fé"],ocasioes:["Célula","EBD"],duracao:22,abertura:"a01",ilustracao:"i01",apelo:"p10",
+ mensagemCentral:"Fé bíblica não é sentimento sobre o futuro; é certeza fundada no caráter de quem prometeu.",
+ pontos:[
+  {t:"Fé tem substância",d:"O texto usa duas palavras jurídicas: 'firme fundamento' e 'prova'. Fé não é o oposto de evidência — é confiança apoiada em evidência que ainda não é visível.",refs:["Hebreus 11:1","2 Coríntios 5:7"]},
+  {t:"Fé tem histórico",d:"O capítulo inteiro é uma lista de nomes. O autor argumenta por precedente: gente comum confiou e Deus não falhou. Sua fé se apoia no currículo de Deus, não no seu.",refs:["Hebreus 11:4-38"]},
+  {t:"Fé tem alvo",d:"'É necessário que aquele que se aproxima de Deus creia que ele existe e que é galardoador.' Duas coisas: que Ele é, e que Ele responde. Muita gente crê na primeira e vive como se a segunda não fosse verdade.",refs:["Hebreus 11:6","Tiago 1:6-7"]}]},
+
+{id:"e026",titulo:"A paz que guarda o coração",texto:"Filipenses 4:4-9",livro:"Filipenses",testamento:"NT",temas:["Medo e ansiedade","Alegria","Oração"],ocasioes:["Célula","Culto de oração"],duracao:22,abertura:"a02",ilustracao:"i02",apelo:"p09",
+ mensagemCentral:"Paulo não manda parar de sentir ansiedade; manda trocar o destinatário dela.",
+ pontos:[
+  {t:"A ordem parece impossível",d:"'Não andeis ansiosos de coisa alguma.' E foi escrito por um homem preso, com processo em aberto. A ordem não vem de quem estava confortável.",refs:["Filipenses 4:6","Filipenses 1:12-14"]},
+  {t:"A troca é concreta",d:"'Em tudo, pela oração e súplica, com ações de graças, sejam conhecidas as vossas petições.' Não é 'pare de pensar', é 'entregue endereçado'. Ansiedade é oração sem destinatário.",refs:["Filipenses 4:6","1 Pedro 5:7"]},
+  {t:"A paz é sentinela",d:"'A paz de Deus guardará os vossos corações.' O verbo é militar — montar guarda. A paz não explica a situação; ela protege o perímetro enquanto a situação não muda.",refs:["Filipenses 4:7","Isaías 26:3"]}]},
+
+{id:"e027",titulo:"Não temas, porque eu sou contigo",texto:"Isaías 41:8-13",livro:"Isaías",testamento:"AT",temas:["Medo e ansiedade","Fé"],ocasioes:["Célula"],duracao:20,abertura:"a22",ilustracao:"i22",apelo:"p09",
+ mensagemCentral:"Deus nunca combate o medo com informação sobre o problema, mas com informação sobre si mesmo.",
+ pontos:[
+  {t:"O antídoto é presença",d:"'Não temas, porque eu sou contigo.' Ele não diz 'não temas, porque é pequeno'. A base do encorajamento é quem está junto, não o tamanho da ameaça.",refs:["Isaías 41:10","Salmo 23:4"]},
+  {t:"O antídoto é sustento",d:"'Eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.' Três verbos em sequência. Deus se compromete com o processo inteiro, não só com o resultado.",refs:["Isaías 41:10"]},
+  {t:"O antídoto é identidade",d:"O texto chama Israel de 'meu servo' e 'descendente de Abraão, meu amigo'. Antes de tratar o medo, Deus relembra o vínculo.",refs:["Isaías 41:8-9","João 15:15"]}]},
+
+{id:"e028",titulo:"Setenta vezes sete",texto:"Mateus 18:21-35",livro:"Mateus",testamento:"NT",temas:["Perdão","Graça"],ocasioes:["Célula","EBD"],duracao:24,abertura:"a03",ilustracao:"i03",apelo:"p02",
+ mensagemCentral:"Quem entendeu o tamanho da própria dívida perdoada perde o direito moral de cobrar a dívida alheia.",
+ pontos:[
+  {t:"A pergunta de Pedro busca um limite",d:"Pedro oferece sete, já sendo generoso — os rabinos ensinavam três. Jesus responde com um número que inviabiliza a contabilidade. Quem conta ainda não perdoou.",refs:["Mateus 18:21-22"]},
+  {t:"A desproporção é o ponto",d:"Dez mil talentos contra cem denários. A diferença é de aproximadamente um milhão para um. Jesus construiu a parábola sobre uma matemática absurda de propósito.",refs:["Mateus 18:24","Mateus 18:28"]},
+  {t:"O perdão recebido é a fonte do perdão dado",d:"O servo não foi condenado por dever, foi condenado por ter recebido e não repassado. Perdão não é o preço da graça; é o efeito dela.",refs:["Mateus 18:32-33","Efésios 4:32"]}]},
+
+{id:"e029",titulo:"Tende por motivo de gozo",texto:"Tiago 1:2-8",livro:"Tiago",testamento:"NT",temas:["Provação","Perseverança","Fé"],ocasioes:["Célula","EBD"],duracao:22,abertura:"a21",ilustracao:"i04",apelo:"p10",
+ mensagemCentral:"Tiago não pede que você goste da provação; pede que saiba o que ela está produzindo.",
+ pontos:[
+  {t:"A ordem é contraintuitiva",d:"'Tende por motivo de toda alegria o passardes por várias provações.' Ele não diz 'sinta alegria', diz 'considere' — é um cálculo, não uma emoção.",refs:["Tiago 1:2","Romanos 5:3-5"]},
+  {t:"A provação tem função",d:"'A prova da vossa fé produz perseverança.' Existe algo que só se forma sob carga. Nenhuma outra circunstância produz isso.",refs:["Tiago 1:3-4","1 Pedro 1:6-7"]},
+  {t:"A sabedoria está disponível",d:"'Se alguém tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não o impropera.' Deus não humilha quem admite que não está entendendo nada.",refs:["Tiago 1:5-6"]}]},
+
+{id:"e030",titulo:"Nem a morte nem a vida",texto:"Romanos 8:28-39",livro:"Romanos",testamento:"NT",temas:["Provação","Esperança","Graça","Amor"],ocasioes:["Funeral","Célula"],duracao:26,abertura:"a21",ilustracao:"i25",apelo:"p09",
+ mensagemCentral:"A segurança do cristão não está na estabilidade das circunstâncias, mas na permanência do amor de Deus.",
+ pontos:[
+  {t:"Todas as coisas cooperam",d:"O texto não diz que todas as coisas são boas. Diz que cooperam para o bem. Ingrediente ruim entra em receita boa — e o bem é definido no versículo seguinte: ser conformado à imagem do Filho.",refs:["Romanos 8:28-29"]},
+  {t:"A corrente não tem elo solto",d:"Predestinou, chamou, justificou, glorificou — todos no passado, inclusive a glorificação. Deus fala do futuro do crente como fato consumado.",refs:["Romanos 8:30"]},
+  {t:"A lista das ameaças fracassa",d:"Paulo enumera tribulação, angústia, perseguição, fome, nudez, perigo, espada, morte, vida, anjos, principados. Ele esgota o universo para dizer que nada nele alcança o vínculo.",refs:["Romanos 8:35-39"]}]},
+
+{id:"e031",titulo:"E os outros nove?",texto:"Lucas 17:11-19",livro:"Lucas",testamento:"NT",temas:["Gratidão","Fé"],ocasioes:["Célula","EBD"],duracao:20,abertura:"a10",ilustracao:"i05",apelo:"p11",
+ mensagemCentral:"Dez foram curados, um foi salvo — e a diferença entre eles foi a volta.",
+ pontos:[
+  {t:"Todos receberam igual",d:"Os dez obedeceram, os dez foram curados no caminho. A bênção não distinguiu ninguém. Muita gente recebe de Deus e nunca se relaciona com Ele.",refs:["Lucas 17:14"]},
+  {t:"Um voltou",d:"'Vendo que estava curado, voltou glorificando a Deus em alta voz.' A gratidão exigiu interromper a alegria da cura para procurar o Curador. Isso custa tempo.",refs:["Lucas 17:15-16"]},
+  {t:"A pergunta de Jesus fica no ar",d:"'Não eram dez? E os nove, onde estão?' Jesus percebe ausência. E ao samaritano ele diz algo que não disse aos outros: 'a tua fé te salvou'. A cura foi para dez; a salvação, para quem voltou.",refs:["Lucas 17:17-19"]}]},
+
+{id:"e032",titulo:"Deus ama quem dá com alegria",texto:"2 Coríntios 9:6-15",livro:"2 Coríntios",testamento:"NT",temas:["Generosidade","Gratidão","Fé"],ocasioes:["Célula","EBD"],duracao:22,abertura:"a11",ilustracao:"i06",apelo:"p04",
+ mensagemCentral:"A generosidade cristã não é imposto religioso; é a resposta natural de quem entendeu que recebeu primeiro.",
+ pontos:[
+  {t:"A lei da semeadura vale para as finanças",d:"'O que semeia pouco, pouco também ceifará.' Paulo aplica ao dinheiro um princípio agrícola que ninguém discute na lavoura mas todos discutem no bolso.",refs:["2 Coríntios 9:6","Provérbios 11:24-25"]},
+  {t:"A motivação é decidida antes",d:"'Cada um contribua segundo tiver proposto no coração, não com tristeza nem por necessidade.' Deus rejeita explicitamente a oferta arrancada por pressão.",refs:["2 Coríntios 9:7"]},
+  {t:"O objetivo é a suficiência para a boa obra",d:"'Para que, tendo sempre em tudo toda suficiência, superabundeis em toda boa obra.' A provisão é meio, não fim. Deus abastece quem distribui.",refs:["2 Coríntios 9:8-11"]}]},
+
+{id:"e033",titulo:"Cria em mim um coração puro",texto:"Salmo 51:1-17",livro:"Salmos",testamento:"AT",temas:["Arrependimento","Graça","Santidade"],ocasioes:["Culto de oração","Santa Ceia"],duracao:24,abertura:"a14",ilustracao:"i23",apelo:"p06",
+ mensagemCentral:"O arrependimento bíblico não negocia atenuantes — reconhece, apela para a misericórdia e pede recriação.",
+ pontos:[
+  {t:"Ele não apresenta desculpas",d:"'Reconheço as minhas transgressões, e o meu pecado está sempre diante de mim.' Nenhuma menção a circunstância, tentação ou culpa de terceiros. Davi assume sozinho.",refs:["Salmo 51:3-4","Provérbios 28:13"]},
+  {t:"Ele apela ao caráter de Deus, não ao próprio",d:"'Compadece-te de mim, segundo a tua benignidade.' O fundamento do pedido é quem Deus é. Se dependesse do currículo do salmista, o salmo não existiria.",refs:["Salmo 51:1"]},
+  {t:"Ele pede criação, não conserto",d:"O verbo 'cria' é o mesmo de Gênesis 1 — fazer do nada. Davi entendeu que o problema não se resolvia com esforço moral.",refs:["Salmo 51:10","Ezequiel 36:26"]}]},
+
+{id:"e034",titulo:"As misericórdias se renovam",texto:"Lamentações 3:19-26",livro:"Lamentações",testamento:"AT",temas:["Esperança","Provação","Graça"],ocasioes:["Célula","Funeral"],duracao:20,abertura:"a17",ilustracao:"i08",apelo:"p06",
+ mensagemCentral:"No livro mais triste da Bíblia está a frase mais sólida sobre esperança — e ela nasce de uma decisão de memória.",
+ pontos:[
+  {t:"Ele nomeia a dor sem maquiar",d:"'Lembra-te da minha aflição, do fel e da amargura.' Jeremias não espiritualiza o sofrimento. A Bíblia autoriza a lamentação em voz alta.",refs:["Lamentações 3:19-20"]},
+  {t:"Ele muda o objeto do pensamento",d:"'Disto me recordarei, e por isso tenho esperança.' A virada do capítulo é uma escolha deliberada de foco. Não mudou a circunstância, mudou o que ele decidiu recordar.",refs:["Lamentações 3:21"]},
+  {t:"As misericórdias são diárias",d:"'Renovam-se cada manhã.' Não é um estoque que se esgota. Quem falhou ontem não acorda hoje com saldo devedor de misericórdia.",refs:["Lamentações 3:22-23"]}]},
+
+{id:"e035",titulo:"Criados para boas obras",texto:"Efésios 2:8-10",livro:"Efésios",testamento:"NT",temas:["Graça","Propósito","Identidade"],ocasioes:["Célula","EBD","Evangelístico"],duracao:22,abertura:"a06",ilustracao:"i16",apelo:"p04",
+ mensagemCentral:"Você não é salvo por boas obras, mas é salvo para boas obras — e a ordem dessas frases é o evangelho inteiro.",
+ pontos:[
+  {t:"Pela graça, mediante a fé",d:"'E isto não vem de vós, é dom de Deus.' Nem a salvação nem a fé com que se recebe são produção humana. O texto fecha todas as portas do mérito.",refs:["Efésios 2:8"]},
+  {t:"Não de obras, para que ninguém se glorie",d:"Paulo declara o motivo: eliminar a vanglória. Se sobrasse uma fatia de mérito, sobraria motivo de comparação entre irmãos.",refs:["Efésios 2:9","Romanos 3:27"]},
+  {t:"Somos feitura dele",d:"A palavra é 'poiema' — obra de arte. E as boas obras foram 'de antemão preparadas'. Você não inventa o seu propósito; você o descobre.",refs:["Efésios 2:10","Filipenses 2:13"]}]},
+
+{id:"e036",titulo:"Quando orardes, dizei",texto:"Mateus 6:5-15",livro:"Mateus",testamento:"NT",temas:["Oração","Perdão","Santidade"],ocasioes:["Culto de oração","EBD"],duracao:26,abertura:"a08",ilustracao:"i10",apelo:"p09",
+ mensagemCentral:"Jesus não ensinou uma fórmula para repetir, mas uma estrutura para orar.",
+ pontos:[
+  {t:"Corrija a plateia",d:"Jesus ataca a oração feita para ser vista e a repetição vazia. A primeira correção não é de conteúdo, é de público: ore para o Pai, não para a sala.",refs:["Mateus 6:5-8"]},
+  {t:"Comece por Ele",d:"Nome, reino e vontade vêm antes de pão, perdão e livramento. Metade do modelo é sobre Deus antes de qualquer pedido pessoal. Nossa oração costuma inverter essa ordem.",refs:["Mateus 6:9-10"]},
+  {t:"Termine com contas quitadas",d:"'Perdoa-nos as nossas dívidas, assim como perdoamos.' Jesus volta ao tema logo depois do modelo — é o único item que Ele comenta duas vezes.",refs:["Mateus 6:12","Mateus 6:14-15"]}]},
+
+{id:"e037",titulo:"Sede santos porque eu sou santo",texto:"1 Pedro 1:13-16",livro:"1 Pedro",testamento:"NT",temas:["Santidade","Identidade","Esperança"],ocasioes:["Célula","EBD"],duracao:22,abertura:"a09",ilustracao:"i11",apelo:"p03",
+ mensagemCentral:"Santidade não é o preço da salvação; é a coerência de quem foi comprado por ela.",
+ pontos:[
+  {t:"Cinja os lombos do entendimento",d:"A imagem é de quem prende a túnica para correr. Santidade começa na mente disposta, não na força de vontade. É decisão antes de ser esforço.",refs:["1 Pedro 1:13","Romanos 12:2"]},
+  {t:"Não vos amoldeis às paixões de outrora",d:"Pedro fala de 'ignorância' — o padrão anterior existia por falta de conhecimento. Depois que se conhece, o mesmo comportamento muda de natureza.",refs:["1 Pedro 1:14","Efésios 4:22"]},
+  {t:"O modelo é o próprio Deus",d:"'Sede santos em todo o vosso procedimento, porque eu sou santo.' O padrão não é a média da igreja nem a lei do país. É o caráter dele.",refs:["1 Pedro 1:15-16","Levítico 11:44"]}]},
+
+{id:"e038",titulo:"Ele se levantou da ceia e tomou a toalha",texto:"João 13:1-17",livro:"João",testamento:"NT",temas:["Serviço","Amor","Identidade"],ocasioes:["Santa Ceia","Consagração de obreiros"],duracao:22,abertura:"a16",ilustracao:"i12",apelo:"p05",
+ mensagemCentral:"Jesus lavou pés porque sabia quem era — segurança de identidade é o que libera alguém para o trabalho mais baixo.",
+ pontos:[
+  {t:"Ele serviu sabendo quem era",d:"'Sabendo Jesus que o Pai tudo confiara às suas mãos, e que viera de Deus e para Deus voltava, levantou-se da ceia.' O texto liga a autoridade dele diretamente ao gesto de servir.",refs:["João 13:3-4","Filipenses 2:5-7"]},
+  {t:"Ele serviu quem não merecia",d:"Judas estava naquela roda e teve os pés lavados. O serviço de Cristo não foi condicionado à resposta de quem recebeu.",refs:["João 13:2","João 13:11"]},
+  {t:"Ele mandou repetir",d:"'Também vós deveis lavar os pés uns aos outros.' E fecha: 'bem-aventurados sois se as praticardes'. A bem-aventurança está no fazer, não no saber.",refs:["João 13:14-17"]}]},
+
+{id:"e039",titulo:"Um só corpo e um só Espírito",texto:"Efésios 4:1-6",livro:"Efésios",testamento:"NT",temas:["Unidade","Amor","Serviço"],ocasioes:["Aniversário da igreja","Célula"],duracao:22,abertura:"a19",ilustracao:"i13",apelo:"p05",
+ mensagemCentral:"A unidade da igreja não precisa ser construída — precisa ser guardada, porque já foi criada por Deus.",
+ pontos:[
+  {t:"Uma vocação com exigência de conduta",d:"'Andeis de modo digno da vocação.' E logo vem a lista: humildade, mansidão, longanimidade, suportando-vos uns aos outros. Unidade custa caráter.",refs:["Efésios 4:1-2","Colossenses 3:12-13"]},
+  {t:"Guardar, não fabricar",d:"'Procurando guardar a unidade do Espírito no vínculo da paz.' O verbo é de vigilância. A unidade já existe pelo Espírito; nossa função é não estragá-la.",refs:["Efésios 4:3","João 17:21"]},
+  {t:"Sete fundamentos que não se negociam",d:"Um corpo, um Espírito, uma esperança, um Senhor, uma fé, um batismo, um Deus e Pai. Paulo estabelece o piso comum. Fora dessa lista, há espaço para diferença.",refs:["Efésios 4:4-6"]}]},
+
+{id:"e040",titulo:"Corramos com perseverança",texto:"Hebreus 12:1-3",livro:"Hebreus",testamento:"NT",temas:["Perseverança","Fé","Esperança"],ocasioes:["Culto de jovens","Célula"],duracao:22,abertura:"a15",ilustracao:"i14",apelo:"p10",
+ mensagemCentral:"A vida cristã é corrida de resistência, e resistência se ganha largando peso e fixando o olhar.",
+ pontos:[
+  {t:"Deixemos todo peso",d:"O texto separa 'peso' de 'pecado'. Peso não é necessariamente pecado — é o que atrasa. Muita gente trava não por escândalo, mas por excesso de coisa boa fora de hora.",refs:["Hebreus 12:1","1 Coríntios 6:12"]},
+  {t:"Corramos a nossa carreira",d:"'A carreira que nos está proposta.' Cada um tem um percurso designado. Comparar trajetos é o jeito mais rápido de perder o próprio ritmo.",refs:["Hebreus 12:1","Gálatas 6:4"]},
+  {t:"Olhando firmemente para Jesus",d:"O verbo grego implica desviar o olhar de tudo o mais. E o motivo dele suportar a cruz foi 'a alegria que lhe estava proposta' — Ele correu olhando para o depois.",refs:["Hebreus 12:2-3","Filipenses 3:13-14"]}]},
+
+{id:"e041",titulo:"Povo de propriedade exclusiva",texto:"1 Pedro 2:9-10",livro:"1 Pedro",testamento:"NT",temas:["Identidade","Propósito","Graça"],ocasioes:["Culto de jovens","EBD"],duracao:20,abertura:"a13",ilustracao:"i15",apelo:"p03",
+ mensagemCentral:"Pedro escreve a cristãos perseguidos e, em vez de falar do que eles perderam, lista quatro títulos do que eles são.",
+ pontos:[
+  {t:"Quatro títulos, nenhum conquistado",d:"Raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus. Nenhum dos quatro depende de desempenho — todos dependem de escolha divina.",refs:["1 Pedro 2:9","Êxodo 19:5-6"]},
+  {t:"Uma função pública",d:"'Para proclamardes as virtudes daquele que vos chamou.' Identidade recebida gera missão. Você não foi chamado só para fora das trevas, foi chamado para dentro de uma tarefa.",refs:["1 Pedro 2:9","Mateus 5:14-16"]},
+  {t:"Um antes e um depois",d:"'Vós, antes, nem povo éreis; agora, sois povo de Deus.' Pedro define a conversão como mudança de pertencimento, não de comportamento.",refs:["1 Pedro 2:10","Oseias 2:23"]}]},
+
+{id:"e042",titulo:"O amor jamais acaba",texto:"1 Coríntios 13:1-13",livro:"1 Coríntios",testamento:"NT",temas:["Amor","Unidade","Serviço"],ocasioes:["Casamento","Célula","EBD"],duracao:24,abertura:"a18",ilustracao:"i17",apelo:"p02",
+ mensagemCentral:"Paulo coloca o amor no meio de um debate sobre dons para dizer que talento sem amor é ruído.",
+ pontos:[
+  {t:"Sem amor, nada conta",d:"Línguas, profecia, fé que move montes, entregar o corpo às chamas — Paulo lista os extremos da espiritualidade e conclui: 'nada disso me aproveita'. O critério não é desempenho.",refs:["1 Coríntios 13:1-3"]},
+  {t:"O amor é descrito por verbos",d:"É paciente, é benigno, não arde em ciúmes, não se ufana, não se conduz inconvenientemente. Quase toda a definição é comportamento observável, não sentimento declarado.",refs:["1 Coríntios 13:4-7"]},
+  {t:"O amor sobrevive a tudo",d:"'O amor jamais acaba.' Profecias cessam, línguas cessam, ciência desaparece. Paulo classifica o amor como a única coisa que atravessa para a eternidade.",refs:["1 Coríntios 13:8-13"]}]},
+
+{id:"e043",titulo:"Aprendi a viver contente",texto:"Filipenses 4:10-13",livro:"Filipenses",testamento:"NT",temas:["Alegria","Fé","Gratidão"],ocasioes:["Célula","Fim de ano"],duracao:20,abertura:"a20",ilustracao:"i19",apelo:"p11",
+ mensagemCentral:"O contentamento de Paulo não veio da abundância nem da escassez — veio de ter aprendido a viver nas duas.",
+ pontos:[
+  {t:"Contentamento é aprendido",d:"'Aprendi a viver contente.' Duas vezes ele usa o verbo aprender. Ninguém nasce contente; é competência adquirida sob treino.",refs:["Filipenses 4:11-12"]},
+  {t:"O treino tem os dois extremos",d:"'Sei estar humilhado e também ter abundância.' A prosperidade é tão perigosa quanto a escassez. Muita gente passou na prova da falta e reprovou na da sobra.",refs:["Filipenses 4:12","Provérbios 30:8-9"]},
+  {t:"A fonte é externa",d:"'Tudo posso naquele que me fortalece.' O versículo mais citado fora de contexto do Novo Testamento fala de suportar circunstâncias, não de conquistar objetivos.",refs:["Filipenses 4:13","2 Coríntios 12:9-10"]}]},
+
+{id:"e044",titulo:"O Senhor proverá",texto:"Gênesis 22:1-14",livro:"Gênesis",testamento:"AT",temas:["Fé","Provação","Propósito"],ocasioes:["Célula","EBD"],duracao:26,abertura:"a01",ilustracao:"i20",apelo:"p03",
+ mensagemCentral:"Deus provou Abraão no ponto exato onde estava a promessa — porque a promessa nunca pode ocupar o lugar de quem prometeu.",
+ pontos:[
+  {t:"A prova mira o mais precioso",d:"'Toma teu filho, teu único filho, Isaque, a quem amas.' Deus enumera o vínculo em quatro camadas. A provação raramente atinge o que é indiferente.",refs:["Gênesis 22:2"]},
+  {t:"A obediência foi imediata e detalhada",d:"'Levantou-se de madrugada.' Ele preparou a lenha, selou o jumento e andou três dias. Três dias para desistir e ele não desistiu.",refs:["Gênesis 22:3-4","Hebreus 11:17-19"]},
+  {t:"A provisão estava no monte",d:"O carneiro já estava preso no mato antes de Abraão chegar. Deus não improvisou uma solução; ela estava posicionada esperando o momento da obediência.",refs:["Gênesis 22:13-14"]}]},
+
+{id:"e045",titulo:"Como árvore plantada junto a ribeiros",texto:"Salmo 1",livro:"Salmos",testamento:"AT",temas:["Santidade","Propósito","Perseverança"],ocasioes:["EBD","Célula","Ano novo"],duracao:22,abertura:"a09",ilustracao:"i19",apelo:"p04",
+ mensagemCentral:"O primeiro salmo apresenta duas vidas e mostra que a diferença entre elas está no que alimenta a raiz.",
+ pontos:[
+  {t:"Uma progressão perigosa",d:"Andar, parar, assentar-se. O texto descreve a degradação em três verbos de velocidade decrescente. Ninguém senta na roda dos escarnecedores no primeiro dia.",refs:["Salmo 1:1"]},
+  {t:"Um prazer que sustenta",d:"'No seu prazer está na lei do Senhor, e na sua lei medita de dia e de noite.' Não é obrigação, é deleite. E é contínuo, não dominical.",refs:["Salmo 1:2","Josué 1:8"]},
+  {t:"Dois destinos",d:"Árvore com raiz na água contra palha que o vento dispersa. A palha não é destruída — é levada. O problema dela é não ter peso nem lugar.",refs:["Salmo 1:3-4","Jeremias 17:7-8"]}]},
+
+{id:"e046",titulo:"Confia no Senhor de todo o teu coração",texto:"Provérbios 3:5-8",livro:"Provérbios",testamento:"AT",temas:["Fé","Propósito"],ocasioes:["Ano novo","Culto de jovens"],duracao:18,abertura:"a01",ilustracao:"i01",apelo:"p10",
+ mensagemCentral:"Salomão contrapõe duas fontes de direção: o entendimento próprio e o reconhecimento de Deus.",
+ pontos:[
+  {t:"Confiança total, não parcial",d:"'De todo o teu coração.' A confiança dividida é a raiz da ansiedade cristã: entregar o problema e continuar administrando.",refs:["Provérbios 3:5"]},
+  {t:"O entendimento próprio não é ignorado, é destronado",d:"O texto não manda ser irracional. Manda não se apoiar no próprio entendimento — a diferença entre usar a razão e depositar nela a segurança final.",refs:["Provérbios 3:5","Isaías 55:8-9"]},
+  {t:"Reconhecer em todos os caminhos",d:"'Em todos os teus caminhos, reconhece-o.' Não só nos religiosos. Trabalho, dinheiro, namoro e escolhas de agenda estão inclusos na palavra 'todos'.",refs:["Provérbios 3:6","1 Coríntios 10:31"]}]},
+
+{id:"e047",titulo:"Não te importas que pereçamos?",texto:"Marcos 4:35-41",livro:"Marcos",testamento:"NT",temas:["Fé","Medo e ansiedade","Provação"],ocasioes:["Célula","Culto de jovens"],duracao:22,abertura:"a02",ilustracao:"i20",apelo:"p09",
+ mensagemCentral:"A tempestade não provou que Jesus não se importava — provou o que os discípulos ainda não sabiam sobre quem estava no barco.",
+ pontos:[
+  {t:"A tempestade veio por obediência",d:"Foi Jesus quem disse 'passemos para a outra margem'. Eles estavam exatamente onde Ele mandou. Nem toda tempestade é fruto de desvio.",refs:["Marcos 4:35"]},
+  {t:"A acusação nasce do medo",d:"'Mestre, não te importas que pereçamos?' O medo não questiona o poder de Jesus — questiona o amor dele. É sempre esse o ataque.",refs:["Marcos 4:38"]},
+  {t:"A pergunta final inverte tudo",d:"Jesus acalma o mar e pergunta 'onde está a vossa fé?'. E o texto diz que 'temeram com grande temor' — depois da calmaria. O que eles descobriram assustou mais que a tempestade.",refs:["Marcos 4:39-41"]}]},
+
+{id:"e048",titulo:"Lázaro, vem para fora",texto:"João 11:17-44",livro:"João",testamento:"NT",temas:["Esperança","Fé","Morte e eternidade"],ocasioes:["Funeral","Evangelístico"],duracao:26,abertura:"a04",ilustracao:"i28",apelo:"p08",
+ mensagemCentral:"Jesus chorou diante do túmulo que sabia que ia abrir — a fé no milagre não anula o direito à dor.",
+ pontos:[
+  {t:"O atraso tinha propósito",d:"Ele demorou dois dias de propósito. As irmãs interpretaram como abandono. Deus opera em cronograma que frequentemente parece descaso.",refs:["João 11:6","João 11:21"]},
+  {t:"Ele chorou mesmo sabendo o fim",d:"'Jesus chorou.' Ele conhecia o desfecho e chorou assim mesmo. Isso desmonta qualquer teologia que trate lágrima como falta de fé.",refs:["João 11:35","Hebreus 4:15"]},
+  {t:"A vida saiu antes das faixas",d:"Lázaro saiu vivo e ainda amarrado. Jesus manda a comunidade desatá-lo. Deus ressuscita; a igreja tira as faixas de quem já foi salvo e ainda anda preso.",refs:["João 11:43-44","Gálatas 6:1-2"]}]},
+
+{id:"e049",titulo:"E perseveravam",texto:"Atos 2:37-47",livro:"Atos",testamento:"NT",temas:["Unidade","Serviço","Perseverança"],ocasioes:["Aniversário da igreja","Batismo"],duracao:24,abertura:"a19",ilustracao:"i24",apelo:"p05",
+ mensagemCentral:"A primeira igreja não cresceu por estratégia de evento, mas por quatro hábitos repetidos.",
+ pontos:[
+  {t:"Quatro perseveranças",d:"Doutrina dos apóstolos, comunhão, partir do pão e orações. Lucas usa uma palavra de continuidade obstinada. Não foi campanha, foi rotina.",refs:["Atos 2:42"]},
+  {t:"Uma comunhão que mexeu no bolso",d:"'Vendiam suas propriedades e repartiam com todos.' A comunhão descrita em Atos tem impacto patrimonial — não era só afeto entre irmãos.",refs:["Atos 2:44-45","Atos 4:34-35"]},
+  {t:"Um crescimento que era consequência",d:"'E o Senhor lhes acrescentava os que iam sendo salvos.' O sujeito do crescimento é o Senhor. A igreja cuidava dos hábitos; Deus cuidava do número.",refs:["Atos 2:47"]}]},
+
+{id:"e050",titulo:"O vosso culto racional",texto:"Romanos 12:1-2",livro:"Romanos",testamento:"NT",temas:["Santidade","Propósito","Serviço"],ocasioes:["Consagração de obreiros","Ano novo"],duracao:22,abertura:"a09",ilustracao:"i27",apelo:"p03",
+ mensagemCentral:"O culto que Deus pede não acontece no domingo de manhã — acontece na segunda-feira, com o corpo.",
+ pontos:[
+  {t:"Pelas misericórdias, e não pelo medo",d:"'Rogo-vos pelas misericórdias de Deus.' Onze capítulos de doutrina antes de um único imperativo prático. A ética cristã é resposta à graça, não pré-requisito dela.",refs:["Romanos 12:1","Romanos 11:33-36"]},
+  {t:"Sacrifício vivo",d:"O sacrifício do AT morria. Este continua vivo — e por isso pode descer do altar. A dificuldade do culto cristão não é a entrega, é a permanência.",refs:["Romanos 12:1"]},
+  {t:"Transformação pela renovação da mente",d:"Dois verbos opostos: não vos conformeis, transformai-vos. Um é pressão externa, o outro é mudança de dentro para fora. E o meio é a mente.",refs:["Romanos 12:2","Efésios 4:23"]}]},
+
+{id:"e051",titulo:"Mostra-me a tua fé",texto:"Tiago 2:14-26",livro:"Tiago",testamento:"NT",temas:["Fé","Serviço","Generosidade"],ocasioes:["EBD","Célula"],duracao:22,abertura:"a16",ilustracao:"i12",apelo:"p04",
+ mensagemCentral:"Tiago não discute se a fé salva; discute se aquilo que a pessoa chama de fé é realmente fé.",
+ pontos:[
+  {t:"O teste é situacional",d:"Um irmão nu e sem alimento, e a resposta é 'ide em paz, aquentai-vos'. Tiago escolhe o exemplo mais concreto possível para desmascarar a fé verbal.",refs:["Tiago 2:15-16","1 João 3:17-18"]},
+  {t:"Os demônios creem e tremem",d:"'Também os demônios creem e tremem.' Ortodoxia não é sinônimo de conversão. Concordar com a existência de Deus é o mínimo que o inferno também faz.",refs:["Tiago 2:19"]},
+  {t:"Abraão e Raabe: dois extremos",d:"O patriarca e a prostituta estrangeira. Tiago escolhe as duas pontas do espectro social para dizer que em ambos a fé apareceu em ação.",refs:["Tiago 2:21-25"]}]},
+
+{id:"e052",titulo:"Nem frio nem quente",texto:"Apocalipse 3:14-22",livro:"Apocalipse",testamento:"NT",temas:["Arrependimento","Santidade","Identidade"],ocasioes:["Culto de oração","Célula"],duracao:24,abertura:"a23",ilustracao:"i11",apelo:"p06",
+ mensagemCentral:"A igreja mais rica de Apocalipse é a única a quem Jesus não faz um único elogio.",
+ pontos:[
+  {t:"O diagnóstico é de temperatura",d:"Laodiceia recebia água quente de Hierápolis e fria de Colossos; ambas chegavam mornas e imprestáveis. Jesus usa a geografia local: o problema é ser inútil, não ser fraco.",refs:["Apocalipse 3:15-16"]},
+  {t:"A autoimagem estava invertida",d:"'Dizes: estou rico e de nada tenho falta; e nem sabes que és infeliz, miserável, pobre, cego e nu.' A distância entre a autopercepção e o diagnóstico dele é o próprio perigo.",refs:["Apocalipse 3:17"]},
+  {t:"Ele continua batendo",d:"'Eis que estou à porta e bato.' Jesus está do lado de fora da igreja que leva o nome dele — e ainda assim quer entrar. É a repreensão mais dura com o convite mais terno.",refs:["Apocalipse 3:19-20"]}]},
+
+{id:"e053",titulo:"Com uma mão na obra e outra na arma",texto:"Neemias 4:6-18",livro:"Neemias",testamento:"AT",temas:["Perseverança","Serviço","Unidade"],ocasioes:["Consagração de obreiros","Aniversário da igreja"],duracao:24,abertura:"a15",ilustracao:"i27",apelo:"p05",
+ mensagemCentral:"Neemias não escolheu entre construir e defender; ele armou o povo e continuou a obra.",
+ pontos:[
+  {t:"O povo tinha ânimo para trabalhar",d:"'Porque o povo tinha ânimo para trabalhar.' O muro chegou à metade da altura antes de qualquer ataque. A oposição só apareceu quando havia resultado.",refs:["Neemias 4:6"]},
+  {t:"A fadiga chega na metade",d:"'As forças dos carregadores desfalecem, e o entulho é muito.' O ponto de desistência quase nunca é o começo. É o meio, com entulho acumulado.",refs:["Neemias 4:10"]},
+  {t:"Oração e vigia juntas",d:"'Fizemos oração e pusemos guarda contra eles, de dia e de noite.' Neemias não opôs espiritualidade a providência prática. Fez as duas.",refs:["Neemias 4:9","Neemias 4:17"]}]},
+
+{id:"e054",titulo:"Uma só coisa é necessária",texto:"Lucas 10:38-42",livro:"Lucas",testamento:"NT",temas:["Serviço","Propósito","Oração"],ocasioes:["Dia das Mães","Célula","EBD"],duracao:20,abertura:"a06",ilustracao:"i09",apelo:"p09",
+ mensagemCentral:"Jesus não repreendeu Marta pelo serviço, mas pela ansiedade que a fez perder de vista quem estava na sala.",
+ pontos:[
+  {t:"Marta recebeu, e isso foi bom",d:"'Marta recebeu-o em sua casa.' A hospitalidade dela abriu a cena. O problema não começou na intenção.",refs:["Lucas 10:38","Romanos 12:13"]},
+  {t:"O serviço virou distração",d:"'Marta agitava-se de um lado para outro, ocupada em muitos serviços.' O texto usa uma palavra de dispersão. Ela estava servindo a Jesus longe de Jesus.",refs:["Lucas 10:40"]},
+  {t:"Uma só coisa",d:"'Andas inquieta e te preocupas com muitas coisas; entretanto, pouco é necessário, ou mesmo uma só coisa.' Jesus não manda parar de servir — manda parar de fragmentar.",refs:["Lucas 10:41-42","Salmo 27:4"]}]}
+];
+
+</script>
+<script>
+/* ARSENAL DO PREGADOR — aplicação */
+(function(){
+"use strict";
+
+var B  = window.ARSENAL_BANCOS;
+var ES = [].concat(window.ARSENAL_ESBOCOS_A || [], window.ARSENAL_ESBOCOS_B || []);
+var COMBOS = ES.length * B.ABERTURAS.length * B.ILUSTRACOES.length * B.APELOS.length;
+
+/* ---------------- estado + storage ---------------- */
+var K = {meus:"arsenal.meus", plan:"arsenal.planner", ult:"arsenal.ultimo"};
+
+/* Detecta se dá para persistir. Em iframe com origem opaca (srcdoc/sandbox) e em
+   janela anônima com storage bloqueado, localStorage lança exceção. Nesse caso
+   caímos numa memória volátil e avisamos — o trabalho do usuário não pode sumir
+   em silêncio. */
+var MEM = {}, STORAGE_OK = (function(){
+  try{ var t="arsenal.teste"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; }
+  catch(e){ return false; }
+})();
+function load(k,f){
+  try{ var v = STORAGE_OK ? localStorage.getItem(k) : MEM[k]; return v?JSON.parse(v):f; }
+  catch(e){ return f; }
+}
+function save(k,v){
+  var json=JSON.stringify(v);
+  if(!STORAGE_OK){ MEM[k]=json; return; }
+  try{ localStorage.setItem(k,json); }
+  catch(e){
+    MEM[k]=json;
+    toast(e && e.name==="QuotaExceededError"
+      ? "Sem espaço no navegador. Imprima e apague esboços antigos."
+      : "Não consegui salvar neste navegador.");
+  }
+}
+
+var S = {
+  view:"inicio", busca:"", tema:"", ocasiao:"", livro:"",
+  atual:null, swap:{}, wizPasso:0,
+  meus: load(K.meus,[]), plan: load(K.plan, Array(12).fill(null)),
+  rascunho:{titulo:"",texto:"",central:"",pontos:[{t:"",d:""},{t:"",d:""},{t:"",d:""}],
+            abertura:"",ilustracao:"",apelo:""}
+};
+
+/* ---------------- utilidades ---------------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function byId(arr,id){ for(var i=0;i<arr.length;i++) if(arr[i].id===id) return arr[i]; return null; }
+function uid(){ return "m"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36); }
+var toastT;
+function toast(msg){
+  var el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("on");
+  clearTimeout(toastT); toastT=setTimeout(function(){ el.classList.remove("on"); },2600);
+}
+function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+/* ---------------- filtro ---------------- */
+function filtrar(){
+  var q=norm(S.busca);
+  return ES.filter(function(e){
+    if(S.tema    && e.temas.indexOf(S.tema)<0) return false;
+    if(S.ocasiao && (e.ocasioes||[]).indexOf(S.ocasiao)<0) return false;
+    if(S.livro   && e.livro!==S.livro) return false;
+    if(!q) return true;
+    return norm(e.titulo+" "+e.texto+" "+e.livro+" "+e.mensagemCentral+" "+
+                e.temas.join(" ")+" "+(e.ocasioes||[]).join(" ")+" "+
+                e.pontos.map(function(p){return p.t+" "+p.d;}).join(" ")).indexOf(q)>=0;
+  });
+}
+
+/* ---------------- navegação ---------------- */
+function ir(v,arg){
+  S.view=v;
+  if(v==="esboco"){ S.atual=arg; S.swap={}; save(K.ult,arg); }
+  if(v!=="esboco"){ S.atual=null; }
+  window.scrollTo(0,0);
+  render();
+}
+window.ARSENAL_IR = ir;
+
+/* ---------------- views ---------------- */
+function vInicio(){
+  var ult = load(K.ult,null), ue = ult?byId(ES,ult):null;
+  var sugestao = ES[Math.floor(Math.random()*ES.length)];
+  var occ = ["Funeral","Casamento","Santa Ceia","Batismo","Natal","Páscoa","Dia das Mães","Dia dos Pais"];
+  return '<div class="head"><h1>Bom que você chegou.</h1>'+
+    '<p>Escolha por onde começar. Se domingo é logo ali, vá pelo primeiro botão.</p></div>'+
+
+    '<div class="grid" style="margin-bottom:26px">'+
+      '<button class="card" style="border-color:var(--gold);background:var(--navy-3)" '+
+        'onclick="ARSENAL_IR(\'esboco\',\''+sugestao.id+'\')">'+
+        '<span class="ref">⚡ Modo domingo</span>'+
+        '<h3>Preciso pregar. Me dá um esboço agora.</h3>'+
+        '<p class="cen">Abre um esboço completo, pronto para adaptar e imprimir. '+
+        'Clique de novo para sortear outro.</p></button>'+
+
+      '<button class="card" onclick="ARSENAL_IR(\'biblioteca\')">'+
+        '<span class="ref">📚 Biblioteca</span><h3>'+ES.length+' esboços completos</h3>'+
+        '<p class="cen">Busque por livro da Bíblia, tema ou ocasião. Cada um com mensagem central, '+
+        '3 pontos desenvolvidos e referências cruzadas.</p></button>'+
+
+      '<button class="card" onclick="ARSENAL_IR(\'montar\')">'+
+        '<span class="ref">🧭 Método MESA</span><h3>Montar do zero em 4 passos</h3>'+
+        '<p class="cen">Você traz o texto, o método faz as perguntas certas e os bancos preenchem '+
+        'abertura, ilustração e apelo.</p></button>'+
+
+      (ue ? '<button class="card" onclick="ARSENAL_IR(\'esboco\',\''+ue.id+'\')">'+
+        '<span class="ref">↩️ Continuar</span><h3>'+esc(ue.titulo)+'</h3>'+
+        '<p class="cen">Você estava vendo este esboço da última vez.</p></button>' : '')+
+    '</div>'+
+
+    '<h3 style="font-size:15px;color:var(--txt-dim);letter-spacing:.1em;text-transform:uppercase">'+
+    'Preciso de algo para uma ocasião</h3>'+
+    '<div class="chips">'+ occ.map(function(o){
+      return '<button class="chip" onclick="ARSENAL_OCC(\''+o+'\')">'+o+'</button>'; }).join("") +'</div>'+
+
+    '<div class="grid" style="margin-top:26px">'+
+      stat(ES.length,"esboços completos")+
+      stat(COMBOS.toLocaleString("pt-BR"),"combinações possíveis")+
+      stat(B.ILUSTRACOES.length+B.ABERTURAS.length+B.APELOS.length,"peças nos bancos")+
+      stat(S.meus.length,"esboços seus salvos")+
+    '</div>';
+}
+function stat(n,l){
+  return '<div class="card" style="cursor:default;text-align:center;gap:2px">'+
+    '<div style="font-family:var(--fh);font-weight:800;font-size:31px;color:var(--gold)">'+n+'</div>'+
+    '<div style="color:var(--txt-dim);font-size:14px">'+l+'</div></div>';
+}
+window.ARSENAL_OCC=function(o){ S.ocasiao=o; S.tema=""; S.busca=""; S.livro=""; ir("biblioteca"); };
+
+function vBiblioteca(){
+  var r=filtrar();
+  var livros=[]; ES.forEach(function(e){ if(livros.indexOf(e.livro)<0) livros.push(e.livro); });
+  livros.sort();
+  var h='<div class="head"><h1>Biblioteca</h1><p>'+r.length+' de '+ES.length+' esboços.</p></div>'+
+   '<div class="bar">'+
+     '<input class="field search" id="q" placeholder="Buscar por título, texto, tema ou palavra do esboço…" value="'+esc(S.busca)+'">'+
+     '<select class="field" id="fl"><option value="">Todos os livros</option>'+
+       livros.map(function(l){ return '<option'+(S.livro===l?' selected':'')+'>'+esc(l)+'</option>'; }).join("")+
+     '</select>'+
+     (S.tema||S.ocasiao||S.livro||S.busca ? '<button class="btn ghost sm" onclick="ARSENAL_LIMPAR()">Limpar filtros</button>':'')+
+   '</div>'+
+   '<div class="chips">'+
+     B.OCASIOES.map(function(o){ return '<button class="chip'+(S.ocasiao===o?' on':'')+
+       '" onclick="ARSENAL_F(\'ocasiao\',\''+o+'\')">'+o+'</button>'; }).join("")+
+   '</div>'+
+   '<div class="chips">'+
+     B.TEMAS.map(function(t){ return '<button class="chip'+(S.tema===t?' on':'')+
+       '" onclick="ARSENAL_F(\'tema\',\''+t+'\')">'+t+'</button>'; }).join("")+
+   '</div>';
+
+  h += r.length ? '<div class="grid">'+r.map(cardEsboco).join("")+'</div>'
+    : '<div class="empty"><b>Nada com esses filtros.</b>Tente limpar os filtros ou buscar por outra palavra.</div>';
+  return h;
+}
+function cardEsboco(e){
+  return '<button class="card" onclick="ARSENAL_IR(\'esboco\',\''+e.id+'\')">'+
+    '<span class="ref">'+esc(e.texto)+'</span>'+
+    '<h3>'+esc(e.titulo)+'</h3>'+
+    '<p class="cen">'+esc(e.mensagemCentral)+'</p>'+
+    '<div class="tags">'+
+      (e.ocasioes||[]).slice(0,2).map(function(o){ return '<span class="tag occ">'+esc(o)+'</span>'; }).join("")+
+      e.temas.slice(0,2).map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+
+      '<span class="tag">'+e.duracao+' min</span>'+
+    '</div></button>';
+}
+window.ARSENAL_F=function(k,v){ S[k]=(S[k]===v?"":v); render(); };
+window.ARSENAL_LIMPAR=function(){ S.tema=S.ocasiao=S.livro=S.busca=""; render(); };
+
+function pick(bank,tema,skip){
+  var lista=bank.filter(function(x){ return !x.tema || !tema || x.tema.indexOf(tema)>=0; });
+  if(lista.length<2) lista=bank;
+  var i=0; if(skip){ for(var j=0;j<lista.length;j++) if(lista[j].id===skip) i=(j+1)%lista.length; }
+  return lista[i];
+}
+function vEsboco(){
+  var e=byId(ES,S.atual); if(!e) return vBiblioteca();
+  var ab=byId(B.ABERTURAS,   S.swap.ab || e.abertura)   || B.ABERTURAS[0];
+  var il=byId(B.ILUSTRACOES, S.swap.il || e.ilustracao) || B.ILUSTRACOES[0];
+  var ap=byId(B.APELOS,      S.swap.ap || e.apelo)      || B.APELOS[0];
+
+  return '<div class="head no-print"><button class="btn ghost sm" onclick="ARSENAL_IR(\'biblioteca\')">‹ Voltar</button></div>'+
+  '<article class="sheet">'+
+    '<div class="ref">'+esc(e.texto)+' · '+e.duracao+' minutos</div>'+
+    '<h2>'+esc(e.titulo)+'</h2>'+
+    '<div class="central"><b>Mensagem central</b>'+esc(e.mensagemCentral)+'</div>'+
+
+    '<div class="blk"><h4>Abertura'+
+      '<button class="swap" onclick="ARSENAL_SWAP(\'ab\')">trocar abertura ↻</button></h4>'+
+      '<p style="margin:0">'+esc(ab.texto)+'</p>'+
+      '<div class="refs" style="margin-top:8px"><span>'+esc(ab.tipo)+'</span></div></div>'+
+
+    '<div class="blk"><h4>Os três pontos</h4>'+
+      e.pontos.map(function(p,i){
+        return '<div class="ponto"><h5><i>'+(i+1)+'.</i>'+esc(p.t)+'</h5>'+
+          '<p>'+esc(p.d)+'</p><div class="refs">'+
+          (p.refs||[]).map(function(r){ return '<span>'+esc(r)+'</span>'; }).join("")+
+          '</div></div>';
+      }).join("")+'</div>'+
+
+    '<div class="blk"><h4>Ilustração'+
+      '<button class="swap" onclick="ARSENAL_SWAP(\'il\')">trocar ilustração ↻</button></h4>'+
+      '<p style="margin:0 0 7px"><b>'+esc(il.titulo)+'.</b> '+esc(il.texto)+'</p>'+
+      '<p style="margin:0;color:var(--txt-dim);font-size:14.5px"><b>Aplicação:</b> '+esc(il.aplicacao)+'</p></div>'+
+
+    '<div class="blk"><h4>Apelo'+
+      '<button class="swap" onclick="ARSENAL_SWAP(\'ap\')">trocar apelo ↻</button></h4>'+
+      '<p style="margin:0">'+esc(ap.texto)+'</p>'+
+      '<div class="refs" style="margin-top:8px"><span>'+esc(ap.tipo)+'</span></div></div>'+
+
+    (e.nota ? '<div class="nota"><b>Cuidado pastoral:</b> '+esc(e.nota)+'</div>' : '')+
+
+    '<div class="acoes no-print">'+
+      '<button class="btn" onclick="ARSENAL_COPIAR()">Usar e editar este esboço</button>'+
+      '<button class="btn gold" onclick="window.print()">Imprimir / salvar em PDF</button>'+
+      '<button class="btn ghost" onclick="ARSENAL_TEXTO()">Copiar como texto</button>'+
+    '</div>'+
+  '</article>';
+}
+window.ARSENAL_SWAP=function(k){
+  var e=byId(ES,S.atual), tema=e.temas[0];
+  if(k==="ab") S.swap.ab=pick(B.ABERTURAS,tema,S.swap.ab||e.abertura).id;
+  if(k==="il") S.swap.il=pick(B.ILUSTRACOES,tema,S.swap.il||e.ilustracao).id;
+  if(k==="ap") S.swap.ap=pick(B.APELOS,null,S.swap.ap||e.apelo).id;
+  render();
+};
+function montarTexto(e,ab,il,ap){
+  return e.titulo+"\n"+e.texto+"\n\nMENSAGEM CENTRAL\n"+e.mensagemCentral+
+    "\n\nABERTURA\n"+ab.texto+"\n\nPONTOS\n"+
+    e.pontos.map(function(p,i){ return (i+1)+". "+p.t+"\n"+p.d+"\n["+(p.refs||[]).join(" | ")+"]"; }).join("\n\n")+
+    "\n\nILUSTRAÇÃO — "+il.titulo+"\n"+il.texto+"\nAplicação: "+il.aplicacao+
+    "\n\nAPELO\n"+ap.texto+(e.nota?"\n\nCUIDADO PASTORAL\n"+e.nota:"");
+}
+window.ARSENAL_TEXTO=function(){
+  var e=byId(ES,S.atual);
+  var t=montarTexto(e, byId(B.ABERTURAS,S.swap.ab||e.abertura), byId(B.ILUSTRACOES,S.swap.il||e.ilustracao),
+                    byId(B.APELOS,S.swap.ap||e.apelo));
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast("Esboço copiado."); },
+    function(){ toast("Não consegui copiar. Use Imprimir."); });
+  else toast("Seu navegador não permite copiar aqui. Use Imprimir.");
+};
+window.ARSENAL_COPIAR=function(){
+  var e=byId(ES,S.atual);
+  S.meus.unshift({ id:uid(), titulo:e.titulo, texto:e.texto, central:e.mensagemCentral,
+    pontos:e.pontos.map(function(p){ return {t:p.t,d:p.d}; }),
+    abertura:S.swap.ab||e.abertura, ilustracao:S.swap.il||e.ilustracao, apelo:S.swap.ap||e.apelo,
+    origem:e.id, criadoEm:new Date().toISOString() });
+  save(K.meus,S.meus);
+  toast("Salvo em Meus esboços. Agora é seu — edite à vontade.");
+  ir("meus");
+};
+
+/* ---------------- MESA ---------------- */
+var PASSOS=[
+ {l:"M",n:"Mensagem central",p:"Leia a passagem três vezes e responda em UMA frase: o que este texto ensina? Não o que ele lembra, não o que dá para aplicar — o que ele ensina. Se você precisar de duas frases, ainda não achou."},
+ {l:"E",n:"Estrutura",p:"Quebre essa única ideia em 3 pontos que se sustentem sozinhos. Teste cada um: se lido fora do esboço, ele ainda faz sentido? A igreja consegue repetir na segunda-feira?"},
+ {l:"S",n:"Sustentação",p:"Cada ponto precisa de uma referência cruzada e de uma imagem concreta. Escolha a ilustração no banco ao lado — é escolher, não inventar."},
+ {l:"A",n:"Apelo",p:"O que você quer que a pessoa FAÇA até terça-feira? Se a resposta for 'refletir', o apelo ainda não existe. Escolha um dos apelos ou escreva o seu."}
+];
+function vMontar(){
+  var r=S.rascunho, k=S.wizPasso;
+  var h='<div class="head"><h1>Montar do zero</h1><p>Método MESA — 4 passos, 40 minutos. '+
+    'O que você escrever aqui fica salvo no seu navegador.</p></div><div class="passos">'+
+    PASSOS.map(function(p,i){
+      var ok = (i===0&&r.central) || (i===1&&r.pontos[0].t) || (i===2&&r.ilustracao) || (i===3&&r.apelo);
+      return '<button class="passo'+(k===i?" on":"")+(ok?" ok":"")+'" onclick="ARSENAL_PASSO('+i+')">'+
+        '<b>'+p.l+'</b><span>'+p.n+'</span></button>';
+    }).join("")+'</div><div class="wiz">'+
+    '<div class="pergunta">'+PASSOS[k].p+'</div>';
+
+  if(k===0){
+    h+='<label>Título de trabalho</label><input id="w_tit" value="'+esc(r.titulo)+'" placeholder="Ex.: A fé que atravessa o vale">'+
+       '<label>Texto base</label><input id="w_txt" value="'+esc(r.texto)+'" placeholder="Ex.: Salmo 23:4">'+
+       '<label>Mensagem central — uma frase só</label><textarea id="w_cen" placeholder="O que este texto ensina?">'+esc(r.central)+'</textarea>';
+  } else if(k===1){
+    h+=r.pontos.map(function(p,i){
+      return '<label>Ponto '+(i+1)+" — título</label><input id=\"w_pt"+i+'" value="'+esc(p.t)+'" placeholder="Frase curta e memorável">'+
+        '<label>Ponto '+(i+1)+' — desenvolvimento</label><textarea id="w_pd'+i+'" placeholder="2 ou 3 frases. O que o texto diz e por que importa.">'+esc(p.d)+'</textarea>';
+    }).join("");
+  } else if(k===2){
+    h+='<label>Abertura (banco)</label><select id="w_ab"><option value="">— escolher depois —</option>'+
+       B.ABERTURAS.map(function(a){ return '<option value="'+a.id+'"'+(r.abertura===a.id?" selected":"")+'>['+a.tipo+'] '+
+         esc(a.texto.slice(0,72))+'…</option>'; }).join("")+'</select>'+
+       (r.abertura?'<div class="sug"><b>Abertura escolhida</b>'+esc((byId(B.ABERTURAS,r.abertura)||{}).texto)+'</div>':'')+
+       '<label>Ilustração (banco)</label><select id="w_il"><option value="">— escolher depois —</option>'+
+       B.ILUSTRACOES.map(function(x){ return '<option value="'+x.id+'"'+(r.ilustracao===x.id?" selected":"")+'>'+
+         esc(x.titulo)+' — '+esc((x.tema||[]).join(", "))+'</option>'; }).join("")+'</select>'+
+       (r.ilustracao?function(){ var x=byId(B.ILUSTRACOES,r.ilustracao);
+         return '<div class="sug"><b>'+esc(x.titulo)+'</b>'+esc(x.texto)+'<br><br><b>Aplicação</b>'+esc(x.aplicacao)+'</div>'; }():'');
+  } else {
+    h+='<label>Apelo (banco)</label><select id="w_ap"><option value="">— escrever o meu —</option>'+
+       B.APELOS.map(function(a){ return '<option value="'+a.id+'"'+(r.apelo===a.id?" selected":"")+'>['+a.tipo+'] '+
+         esc(a.texto.slice(0,72))+'…</option>'; }).join("")+'</select>'+
+       (r.apelo?'<div class="sug"><b>Apelo escolhido</b>'+esc((byId(B.APELOS,r.apelo)||{}).texto)+'</div>':'');
+  }
+
+  h+='<div class="wiznav">'+
+     (k>0?'<button class="btn ghost" onclick="ARSENAL_PASSO('+(k-1)+')">‹ Anterior</button>':'<span></span>')+
+     (k<3?'<button class="btn" onclick="ARSENAL_PASSO('+(k+1)+')">Próximo passo ›</button>'
+         :'<button class="btn" onclick="ARSENAL_SALVAR_WIZ()">Salvar em Meus esboços</button>')+
+     '</div></div>';
+  return h;
+}
+function lerWiz(){
+  var r=S.rascunho, g=function(id){ var el=document.getElementById(id); return el?el.value:null; };
+  var v;
+  if((v=g("w_tit"))!==null) r.titulo=v;
+  if((v=g("w_txt"))!==null) r.texto=v;
+  if((v=g("w_cen"))!==null) r.central=v;
+  for(var i=0;i<3;i++){
+    if((v=g("w_pt"+i))!==null) r.pontos[i].t=v;
+    if((v=g("w_pd"+i))!==null) r.pontos[i].d=v;
+  }
+  if((v=g("w_ab"))!==null) r.abertura=v;
+  if((v=g("w_il"))!==null) r.ilustracao=v;
+  if((v=g("w_ap"))!==null) r.apelo=v;
+}
+window.ARSENAL_PASSO=function(i){ lerWiz(); S.wizPasso=i; render(); };
+window.ARSENAL_SALVAR_WIZ=function(){
+  lerWiz(); var r=S.rascunho;
+  if(!r.titulo && !r.central){ toast("Coloque ao menos um título ou a mensagem central."); return; }
+  S.meus.unshift({ id:uid(), titulo:r.titulo||"Sem título", texto:r.texto, central:r.central,
+    pontos:r.pontos.map(function(p){ return {t:p.t,d:p.d}; }),
+    abertura:r.abertura, ilustracao:r.ilustracao, apelo:r.apelo,
+    origem:"MESA", criadoEm:new Date().toISOString() });
+  save(K.meus,S.meus);
+  S.rascunho={titulo:"",texto:"",central:"",pontos:[{t:"",d:""},{t:"",d:""},{t:"",d:""}],
+              abertura:"",ilustracao:"",apelo:""};
+  S.wizPasso=0;
+  toast("Esboço salvo. Ele é seu.");
+  ir("meus");
+};
+
+/* ---------------- meus esboços ---------------- */
+function vMeus(){
+  if(!S.meus.length) return '<div class="head"><h1>Meus esboços</h1></div>'+
+    '<div class="empty"><b>Ainda não tem nada aqui.</b>'+
+    'Abra um esboço da biblioteca e clique em "Usar e editar", ou monte um do zero pelo Método MESA. '+
+    'O que você salvar fica guardado neste navegador.</div>';
+  return '<div class="head"><h1>Meus esboços</h1><p>'+S.meus.length+
+    ' salvos neste navegador. Clique para abrir e editar.</p></div><div class="grid">'+
+    S.meus.map(function(m){
+      var d=new Date(m.criadoEm);
+      return '<button class="card" onclick="ARSENAL_MEU(\''+m.id+'\')">'+
+        '<span class="ref">'+esc(m.texto||"sem referência")+'</span>'+
+        '<h3>'+esc(m.titulo)+'</h3>'+
+        '<p class="cen">'+esc(m.central||"(sem mensagem central)")+'</p>'+
+        '<div class="tags"><span class="tag">'+(isNaN(d)?"":d.toLocaleDateString("pt-BR"))+'</span>'+
+        '<span class="tag'+(m.origem==="MESA"?" occ":"")+'">'+(m.origem==="MESA"?"MESA":"da biblioteca")+'</span>'+
+        '</div></button>';
+    }).join("")+'</div>';
+}
+window.ARSENAL_MEU=function(id){ S.atual=id; S.view="meu"; window.scrollTo(0,0); render(); };
+function vMeu(){
+  var m=null; for(var i=0;i<S.meus.length;i++) if(S.meus[i].id===S.atual) m=S.meus[i];
+  if(!m) return vMeus();
+  var ab=byId(B.ABERTURAS,m.abertura), il=byId(B.ILUSTRACOES,m.ilustracao), ap=byId(B.APELOS,m.apelo);
+  return '<div class="head no-print"><button class="btn ghost sm" onclick="ARSENAL_IR(\'meus\')">‹ Meus esboços</button></div>'+
+  '<article class="sheet"><div class="wiz" style="background:none;border:0;padding:0">'+
+    '<label>Título</label><input id="m_tit" value="'+esc(m.titulo)+'">'+
+    '<label>Texto base</label><input id="m_txt" value="'+esc(m.texto||"")+'">'+
+    '<label>Mensagem central</label><textarea id="m_cen">'+esc(m.central||"")+'</textarea>'+
+    m.pontos.map(function(p,i){
+      return '<label>Ponto '+(i+1)+'</label><input id="m_pt'+i+'" value="'+esc(p.t)+'">'+
+             '<textarea id="m_pd'+i+'" style="margin-top:6px">'+esc(p.d)+'</textarea>';
+    }).join("")+
+    (ab?'<div class="sug" style="margin-top:18px"><b>Abertura</b>'+esc(ab.texto)+'</div>':'')+
+    (il?'<div class="sug"><b>Ilustração — '+esc(il.titulo)+'</b>'+esc(il.texto)+'</div>':'')+
+    (ap?'<div class="sug"><b>Apelo</b>'+esc(ap.texto)+'</div>':'')+
+  '</div><div class="acoes no-print">'+
+    '<button class="btn" onclick="ARSENAL_SALVAR_MEU()">Salvar alterações</button>'+
+    '<button class="btn gold" onclick="window.print()">Imprimir / PDF</button>'+
+    '<button class="btn danger" onclick="ARSENAL_APAGAR()">Apagar</button>'+
+  '</div></article>';
+}
+window.ARSENAL_SALVAR_MEU=function(){
+  var m=null; for(var i=0;i<S.meus.length;i++) if(S.meus[i].id===S.atual) m=S.meus[i];
+  if(!m) return;
+  var g=function(id){ var el=document.getElementById(id); return el?el.value:""; };
+  m.titulo=g("m_tit")||"Sem título"; m.texto=g("m_txt"); m.central=g("m_cen");
+  for(var j=0;j<m.pontos.length;j++){ m.pontos[j].t=g("m_pt"+j); m.pontos[j].d=g("m_pd"+j); }
+  save(K.meus,S.meus); toast("Alterações salvas.");
+};
+window.ARSENAL_APAGAR=function(){
+  if(!confirm("Apagar este esboço? Não dá para desfazer.")) return;
+  S.meus=S.meus.filter(function(x){ return x.id!==S.atual; });
+  save(K.meus,S.meus); toast("Esboço apagado."); ir("meus");
+};
+
+/* ---------------- bancos ---------------- */
+function vBancos(){
+  var q=norm(S.busca);
+  var f=function(arr,campos){ return arr.filter(function(x){
+    if(!q) return true;
+    return norm(campos.map(function(c){ return [].concat(x[c]||"").join(" "); }).join(" ")).indexOf(q)>=0; }); };
+  var abs=f(B.ABERTURAS,["texto","tipo","tema"]),
+      ils=f(B.ILUSTRACOES,["titulo","texto","aplicacao","tema"]),
+      aps=f(B.APELOS,["texto","tipo"]);
+  return '<div class="head"><h1>Bancos</h1><p>Aberturas, ilustrações e apelos para encaixar em qualquer mensagem.</p></div>'+
+   '<div class="bar"><input class="field search" id="q" placeholder="Buscar nos bancos…" value="'+esc(S.busca)+'"></div>'+
+   secao("Aberturas ("+abs.length+")", abs.map(function(a){
+     return '<div class="card" style="cursor:default"><span class="ref">'+esc(a.tipo)+'</span>'+
+       '<p style="margin:0;font-size:15px">'+esc(a.texto)+'</p></div>'; }))+
+   secao("Ilustrações ("+ils.length+")", ils.map(function(x){
+     return '<div class="card" style="cursor:default"><span class="ref">'+esc((x.tema||[]).join(" · "))+'</span>'+
+       '<h3>'+esc(x.titulo)+'</h3><p style="margin:0;font-size:15px">'+esc(x.texto)+'</p>'+
+       '<p style="margin:0;color:var(--txt-dim);font-size:14px"><b>Aplicação:</b> '+esc(x.aplicacao)+'</p></div>'; }))+
+   secao("Apelos ("+aps.length+")", aps.map(function(a){
+     return '<div class="card" style="cursor:default"><span class="ref">'+esc(a.tipo)+'</span>'+
+       '<p style="margin:0;font-size:15px">'+esc(a.texto)+'</p></div>'; }));
+}
+function secao(t,itens){
+  if(!itens.length) return "";
+  return '<h3 style="font-size:14px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;'+
+    'margin:28px 0 12px">'+t+'</h3><div class="grid">'+itens.join("")+'</div>';
+}
+
+/* ---------------- planner ---------------- */
+function vPlanner(){
+  var opts='<option value="">— vazio —</option>'+ES.map(function(e){
+    return '<option value="'+e.id+'">'+esc(e.titulo)+' ('+esc(e.texto)+')</option>'; }).join("");
+  return '<div class="head"><h1>Planner de 12 semanas</h1>'+
+    '<p>Planeje o trimestre numa tarde e nunca mais comece a semana do zero.</p></div>'+
+    '<div class="bar no-print">'+
+      '<button class="btn gold sm" onclick="window.print()">Imprimir o plano</button>'+
+      '<button class="btn ghost sm" onclick="ARSENAL_LIMPAR_PLAN()">Limpar tudo</button></div>'+
+    '<div class="semanas">'+S.plan.map(function(id,i){
+      var e=id?byId(ES,id):null;
+      return '<div class="semana"><div class="n">Semana '+(i+1)+'</div>'+
+        (e?'<div class="titulo">'+esc(e.titulo)+'</div><div style="color:var(--gold);font-size:13px;'+
+           'font-weight:700">'+esc(e.texto)+'</div>'
+          :'<div class="titulo vazia">a definir</div>')+
+        '<select class="no-print" onchange="ARSENAL_PLAN('+i+',this.value)">'+
+          opts.replace('value="'+id+'"','value="'+id+'" selected')+'</select></div>';
+    }).join("")+'</div>';
+}
+window.ARSENAL_PLAN=function(i,v){ S.plan[i]=v||null; save(K.plan,S.plan); render(); };
+window.ARSENAL_LIMPAR_PLAN=function(){
+  if(!confirm("Limpar as 12 semanas?")) return;
+  S.plan=Array(12).fill(null); save(K.plan,S.plan); render();
+};
+
+/* ---------------- render ---------------- */
+var NAV=[["inicio","🏠","Início"],["biblioteca","📚","Biblioteca"],["montar","🧭","Montar"],
+         ["meus","⭐","Meus"],["bancos","🗂","Bancos"],["planner","🗓","Planner"]];
+function render(){
+  var v=S.view, html;
+  if(v==="inicio") html=vInicio();
+  else if(v==="biblioteca") html=vBiblioteca();
+  else if(v==="esboco") html=vEsboco();
+  else if(v==="montar") html=vMontar();
+  else if(v==="meus") html=vMeus();
+  else if(v==="meu") html=vMeu();
+  else if(v==="bancos") html=vBancos();
+  else if(v==="planner") html=vPlanner();
+  else html=vInicio();
+
+  document.getElementById("nav").innerHTML=
+    '<div class="brand">ARSENAL<br>DO PREGADOR<span>Método MESA</span></div>'+
+    NAV.map(function(n){
+      var on = (n[0]===v) || (v==="esboco"&&n[0]==="biblioteca") || (v==="meu"&&n[0]==="meus");
+      return '<button class="navbtn'+(on?" on":"")+'" onclick="ARSENAL_IR(\''+n[0]+'\')">'+
+        '<span class="ico">'+n[1]+'</span>'+n[2]+
+        (n[0]==="meus"&&S.meus.length?'<span class="pill">'+S.meus.length+'</span>':'')+'</button>';
+    }).join("");
+  document.getElementById("app").innerHTML =
+    (STORAGE_OK ? "" :
+      '<div class="aviso no-print"><b>Seus esboços não vão ser salvos aqui.</b> '+
+      'Esta janela está bloqueando o armazenamento do navegador — costuma acontecer em aba anônima '+
+      'ou quando a ferramenta é aberta dentro de outra página. '+
+      '<a href="#" onclick="window.open(location.href,\'_blank\');return false;">Abra em uma aba própria</a> '+
+      'para que o que você escrever fique guardado.</div>') + html;
+
+  var q=document.getElementById("q");
+  if(q){ q.oninput=function(){ S.busca=this.value; var p=this.selectionStart; render();
+      var n=document.getElementById("q"); if(n){ n.focus(); n.setSelectionRange(p,p); } }; }
+  var fl=document.getElementById("fl");
+  if(fl) fl.onchange=function(){ S.livro=this.value; render(); };
+}
+render();
+})();
+
+</script>
+</body>
+</html>

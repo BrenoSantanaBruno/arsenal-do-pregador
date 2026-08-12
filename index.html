@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- STAGING: remover ao publicar no domínio final -->
+<title>Arsenal do Pregador — Nunca mais chegue no domingo sem saber o que pregar</title>
+<meta name="description" content="A ferramenta que monta a sua pregação: 54 esboços completos, Método MESA guiado e bancos de aberturas, ilustrações e apelos. Sua mensagem de domingo em 40 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#FF0000; --primary-dark:#FF0707;
+  --secondary:#FFCC00;
+  --cta:#25FF11; --cta-text:#0A0A0A;
+  --bg-navy:#000936; --bg-navy-darker:#000022; --bg-blue:#001172;
+  --bg-light:#FFFFFF; --bg-off:#FAF9F5;
+  --text:#FAFAFA; --text-on-light:#1A1A1A; --text-muted:#343A40;
+  --font-heading:'Montserrat',Helvetica,Arial,sans-serif;
+  --font-body:'Roboto',Arial,Helvetica,sans-serif;
+  --radius-btn:4.8px; --radius-card:20px;
+  --shadow-btn:0 8px 16px rgba(0,0,0,.15);
+  --shadow-card:0 10px 30px rgba(0,0,0,.08);
+  --wrap:1140px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-navy);color:var(--text);
+  font-family:var(--font-body);font-size:18px;line-height:1.5;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,.h{font-family:var(--font-heading);font-weight:800;margin:0 0 .6em;line-height:1.18}
+h1{font-size:clamp(28px,6vw,46px)}
+h2{font-size:clamp(24px,4.6vw,36px)}
+h3{font-size:clamp(19px,2.6vw,24px)}
+p{margin:0 0 1.1em}
+b,strong{font-weight:700}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+.tight{max-width:640px}
+section{padding:clamp(44px,7vw,84px) 0}
+.s-navy{background:var(--bg-navy);color:var(--text)}
+.s-dark{background:var(--bg-navy-darker);color:var(--text)}
+.s-blue{background:var(--bg-blue);color:var(--text)}
+.s-light{background:var(--bg-light);color:var(--text-on-light)}
+.s-off{background:var(--bg-off);color:var(--text-on-light)}
+.center{text-align:center}
+.y{color:var(--secondary)}
+.yi{color:var(--secondary);font-style:italic;font-weight:800}
+.r{color:var(--primary);font-weight:700}
+.eyebrow{font-family:var(--font-heading);font-weight:700;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);margin-bottom:14px}
+.s-light .eyebrow,.s-off .eyebrow{color:#B07800}
+.lede{font-size:clamp(17px,2.3vw,21px);opacity:.92}
+
+/* ---------- barra de escassez ---------- */
+.urgency{background:#fff;color:#111;padding:12px 0;border-bottom:3px solid var(--primary)}
+.urgency-in{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;text-align:center}
+.urgency-msg{font-family:var(--font-heading);font-weight:700;font-size:clamp(13px,2.4vw,17px);line-height:1.3}
+.hourglass{display:inline-block;font-size:20px;animation:tick 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes tick{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(180deg)}90%{transform:rotate(180deg)}}
+.clock{display:flex;gap:8px}
+.unit{min-width:56px;background:#f4f4f4;border-radius:8px;padding:4px 6px}
+.unit b{display:block;font-family:var(--font-heading);font-weight:800;
+  font-size:clamp(24px,4.6vw,32px);color:var(--primary-dark);line-height:1.05;font-variant-numeric:tabular-nums}
+.unit span{display:block;font-size:10px;font-weight:700;letter-spacing:.09em;color:#C0392B;text-transform:uppercase}
+
+/* ---------- botão ---------- */
+.btn{display:inline-block;background:var(--cta);color:var(--cta-text);
+  font-family:var(--font-heading);font-weight:700;font-size:clamp(17px,2.5vw,21px);
+  text-decoration:none;padding:16px 30px;border:1px solid var(--cta);
+  border-radius:var(--radius-btn);box-shadow:var(--shadow-btn);
+  transition:transform .18s ease,box-shadow .18s ease;max-width:100%}
+.btn:hover,.btn:focus-visible{transform:scale(1.05);box-shadow:0 12px 22px rgba(0,0,0,.28)}
+.btn small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;opacity:.75;margin-top:3px}
+.btn-wrap{margin:26px 0 10px}
+.micro{font-size:14px;opacity:.75;margin:0}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(34px,5vw,60px)}
+.hero h1{margin-bottom:18px}
+.vsl{position:relative;width:100%;max-width:760px;margin:32px auto 0;aspect-ratio:16/9;
+  background:#00061f;border:2px solid rgba(255,204,0,.35);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden}
+.vsl .play{width:74px;height:74px;border-radius:50%;background:var(--cta);
+  display:flex;align-items:center;justify-content:center}
+.vsl .play::after{content:"";border-left:22px solid #0A0A0A;border-top:14px solid transparent;
+  border-bottom:14px solid transparent;margin-left:6px}
+.vsl .slot{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8fa0c8;font-weight:700}
+video.vsl{display:block;object-fit:cover;background:#00061f}
+
+/* ---------- listas ---------- */
+.checks{list-style:none;margin:0 auto;padding:0;max-width:680px;text-align:left}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.09)}
+.s-light .checks li,.s-off .checks li{border-bottom-color:rgba(0,0,0,.08)}
+.checks li:last-child{border-bottom:0}
+.checks .ic{flex:0 0 auto;font-size:20px;line-height:1.35}
+.pain li .ic{color:var(--primary)}
+.stack li{align-items:center}
+.val{margin-left:auto;flex:0 0 auto;font-family:var(--font-heading);font-weight:700;
+  font-size:14px;opacity:.55;text-decoration:line-through;white-space:nowrap;padding-left:12px}
+
+/* ---------- método MESA ---------- */
+.mesa{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,204,0,.28);
+  border-radius:14px;padding:24px 20px;text-align:left}
+.step .letter{font-family:var(--font-heading);font-weight:800;font-size:44px;
+  color:var(--secondary);line-height:1;margin-bottom:6px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:15.5px;margin:0;opacity:.88}
+
+/* ---------- prova ---------- */
+.proof{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:30px}
+.slot-card{border:2px dashed #C9A227;background:#FFFBEA;border-radius:14px;
+  padding:26px 18px;text-align:center;color:#6B5200;min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.slot-card b{font-family:var(--font-heading);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.slot-card span{font-size:14px;line-height:1.45}
+
+/* ---------- para quem ---------- */
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:30px;text-align:left}
+.box{background:#fff;border-radius:16px;padding:26px 24px;box-shadow:var(--shadow-card)}
+.box.no{background:#FFF3F3}
+.box h3{margin-bottom:14px}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:8px 0 8px 28px;position:relative;font-size:16.5px}
+.box.yes li::before{content:"✔";position:absolute;left:0;color:#159A3C;font-weight:700}
+.box.no li::before{content:"✕";position:absolute;left:0;color:#D32F2F;font-weight:700}
+
+/* ---------- oferta ---------- */
+.price-card{background:#fff;color:var(--text-on-light);border-radius:var(--radius-card);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);padding:clamp(26px,4.5vw,42px);
+  max-width:540px;margin:0 auto;text-align:center;border-top:8px solid var(--cta)}
+.price-card .kicker{font-family:var(--font-heading);font-weight:800;font-size:15px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.was{font-size:17px;color:#777;margin:14px 0 2px}
+.was s{text-decoration-color:var(--primary);text-decoration-thickness:2px}
+.parcela{font-family:var(--font-heading);font-weight:800;line-height:1.05;margin:6px 0}
+.parcela em{font-style:normal;font-size:clamp(17px,3vw,22px);display:block;color:var(--text-muted);font-weight:700}
+.parcela b{font-size:clamp(46px,10vw,74px);color:#0B7A2C;display:block}
+.avista{font-size:17px;color:var(--text-muted);margin:0 0 6px}
+.avista b{color:var(--text-on-light)}
+.seals{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;
+  font-size:12.5px;color:#666;font-weight:500}
+
+/* ---------- garantia ---------- */
+.guarantee{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:left}
+.badge{flex:0 0 auto;width:148px;height:148px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#FFD84D 0%,#C9A227 62%,#8A6D12 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#1A1200;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);
+  border:4px double rgba(255,255,255,.5)}
+.badge b{font-family:var(--font-heading);font-weight:800;font-size:44px;line-height:.9}
+.badge span{font-family:var(--font-heading);font-weight:700;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.guarantee .txt{flex:1 1 320px;min-width:280px}
+
+/* ---------- faq ---------- */
+.faq{max-width:760px;margin:30px auto 0;text-align:left}
+details{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow-card);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 46px 18px 20px;position:relative;
+  font-family:var(--font-heading);font-weight:700;font-size:17px;color:var(--text-on-light)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:26px;font-weight:800;color:var(--cta-text);opacity:.5}
+details[open] summary::after{content:"–"}
+details .a{padding:0 20px 20px;color:#444;font-size:16.5px}
+
+/* ---------- sticky mobile cta ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(0,9,54,.97);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;
+  border-top:1px solid rgba(255,204,0,.3);transform:translateY(120%);
+  transition:transform .3s ease;box-shadow:0 -6px 22px rgba(0,0,0,.4)}
+.sticky.on{transform:translateY(0)}
+.sticky .btn{padding:13px 22px;font-size:17px;width:100%;max-width:420px}
+.sticky p{margin:6px 0 0;font-size:12px;opacity:.7}
+
+/* ---------- footer ---------- */
+footer{background:#000;color:#8b8b8b;font-size:13.5px;padding:38px 0 90px;text-align:center;line-height:1.65}
+footer b{color:#ccc}
+footer a{color:#8fa9d8;text-decoration:underline}
+footer a:hover{color:var(--secondary)}
+footer .legal{max-width:820px;margin:14px auto 0;font-size:12.5px;opacity:.8}
+
+/* ---------- animação de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hourglass{animation:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:600px){
+  .val{display:none}
+  .btn{width:100%;padding:16px 14px}
+  .guarantee{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA DE ESCASSEZ ============ -->
+<div class="urgency">
+  <div class="wrap urgency-in">
+    <span class="hourglass">⏳</span>
+    <span class="urgency-msg">Lote de lançamento — <span class="r">restam <b id="vagas">100</b> vagas</span> a R$27,60. Encerra em:</span>
+    <div class="clock" aria-label="Tempo restante do lote">
+      <div class="unit"><b id="u1">00</b><span id="l1">Horas</span></div>
+      <div class="unit"><b id="u2">00</b><span id="l2">Minutos</span></div>
+      <div class="unit"><b id="u3">00</b><span id="l3">Segundos</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="s-navy hero">
+  <div class="wrap center">
+    <p class="eyebrow rv">Para pastores, obreiros, evangelistas e líderes que pregam</p>
+    <h1 class="rv">Nunca mais chegue no domingo <span class="yi">sem saber o que pregar</span></h1>
+    <p class="lede narrow rv" style="margin:0 auto 8px">
+      A ferramenta que monta a sua pregação: <b>54 esboços completos</b>, o
+      <b class="y">Método MESA</b> guiado passo a passo e bancos de aberturas, ilustrações
+      e apelos que se encaixam em <u>qualquer</u> texto — <b>466.560 combinações possíveis</b>.
+    </p>
+    <video class="vsl rv" id="vsl" poster="video/poster-vsl.jpg"
+           controls playsinline preload="metadata"
+           aria-label="Apresentação do Arsenal do Pregador">
+      <source src="video/vsl-arsenal.mp4" type="video/mp4">
+      Seu navegador não reproduz vídeo. <a href="video/vsl-arsenal.mp4">Baixe o vídeo</a>.
+    </video>
+    <div class="btn-wrap rv">
+      <a href="#oferta" class="btn js-cta">QUERO ACESSO À FERRAMENTA<small>Acesso imediato • 12x de R$ 2,30</small></a>
+    </div>
+    <p class="micro rv">🔒 Compra segura · Acesso liberado em 2 minutos no seu e-mail</p>
+  </div>
+</section>
+
+<!-- ============ DOR ============ -->
+<section class="s-light">
+  <div class="wrap narrow">
+    <p class="eyebrow center">A cena que se repete toda semana</p>
+    <h2 class="center">É quinta-feira, 22h40. <span class="r">E a página continua em branco.</span></h2>
+    <p>Você abriu a Bíblia. Fechou. Abriu de novo. Anotou um versículo, riscou. Procurou no
+      YouTube alguma coisa que servisse de ponto de partida e acabou vendo pregação dos outros
+      por quarenta minutos — sem escrever uma linha da sua.</p>
+    <p>No sábado você improvisa. No domingo você sobe, prega, o povo agradece na porta.
+      E você desce sabendo exatamente o que aconteceu: <b>deu pra passar. Mas não era aquilo.</b></p>
+    <p><b>Se você reconhece pelo menos três destas, esta página é sobre você:</b></p>
+    <ul class="checks pain">
+      <li><span class="ic">✖</span><span>Você repete os mesmos textos porque são os únicos que já tem estruturados.</span></li>
+      <li><span class="ic">✖</span><span>Gasta <b>4, 5, 6 horas</b> por mensagem — e ainda sobe ao púlpito sem confiança no resultado.</span></li>
+      <li><span class="ic">✖</span><span>Trava em ocasiões específicas: funeral, casamento, Ceia, Dia das Mães, jovens.</span></li>
+      <li><span class="ic">✖</span><span>Sabe o que quer dizer, mas <b>não consegue organizar em pontos</b> que a igreja acompanhe.</span></li>
+      <li><span class="ic">✖</span><span>Percebe a igreja dispersando no meio da mensagem e não sabe onde perdeu.</span></li>
+      <li><span class="ic">✖</span><span>Chega no fim sem apelo — a palavra foi boa, mas ninguém foi movido a nada.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ VIRADA ============ -->
+<section class="s-dark center">
+  <div class="wrap narrow">
+    <p class="eyebrow">A verdade que ninguém te falou no seminário</p>
+    <h2>Não é falta de unção.<br><span class="yi">É falta de método.</span></h2>
+    <p class="lede">Ninguém entra numa obra sem planta. Ninguém opera sem protocolo.
+      Mas todo domingo milhares de homens e mulheres sobem ao púlpito para tratar da coisa
+      mais séria que existe — <b class="y">sem nenhuma estrutura de preparo</b>.</p>
+    <p class="lede">Quem você admira no púlpito não recebeu mais unção do que você.
+      Só tem <b class="y">um caminho fixo</b> que percorre toda semana, sempre igual.
+      Enquanto você começa do zero, ele começa do passo 1.</p>
+    <p class="lede" style="margin-bottom:0"><b>Esse caminho tem nome. E cabe em 40 minutos.</b></p>
+  </div>
+</section>
+
+<!-- ============ MÉTODO MESA ============ -->
+<section class="s-blue">
+  <div class="wrap center">
+    <p class="eyebrow rv">O mecanismo</p>
+    <h2 class="rv">Método <span class="y">M.E.S.A.</span> — os 4 passos que transformam<br>qualquer texto bíblico em mensagem pronta</h2>
+    <p class="lede narrow rv" style="margin:0 auto">Você escolhe o texto. O método faz o resto do caminho.
+      Funciona em Gênesis, funciona em Apocalipse, funciona no versículo que o Espírito te deu às 23h.</p>
+    <div class="mesa">
+      <div class="step rv"><div class="letter">M</div><h3>Mensagem central</h3>
+        <p>Extrair <b>a única ideia</b> que o texto realmente ensina — antes de escrever qualquer coisa.
+          É aqui que 90% das pregações se perdem: começam com três assuntos e não entregam nenhum.</p></div>
+      <div class="step rv"><div class="letter">E</div><h3>Estrutura</h3>
+        <p>Quebrar essa ideia em <b>3 pontos que se sustentam sozinhos</b> e que a igreja consegue
+          repetir na segunda-feira. Com o template pronto, esse passo leva 8 minutos.</p></div>
+      <div class="step rv"><div class="letter">S</div><h3>Sustentação</h3>
+        <p>Ancorar cada ponto em <b>referência cruzada + ilustração</b>. A ferramenta abre o banco
+          de ilustrações já classificado por tema, com a aplicação escrita — é escolher, não inventar.</p></div>
+      <div class="step rv"><div class="letter">A</div><h3>Apelo</h3>
+        <p>Fechar com um <b>chamado concreto</b>, não com "que Deus abençoe". A diferença entre a igreja
+          ouvir a mensagem e a igreja <b>fazer</b> alguma coisa com ela.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O PRODUTO ============ -->
+<section class="s-light">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Apresentando</p>
+    <h2>ARSENAL DO PREGADOR</h2>
+    <p class="lede">Não é um curso. É a <b>ferramenta</b> que resolve o seu domingo.</p>
+    <p>Você não vai "assistir quando der tempo". Você abre na quinta-feira, filtra por tema, livro
+      da Bíblia ou ocasião, encontra o esboço, troca a abertura se quiser, imprime — e sobe no
+      domingo com a mensagem sua, construída sobre uma estrutura que já funciona.</p>
+    <p>E o que você escreve dentro dela <b>fica seu</b>: cada esboço que você salva ou adapta vira
+      o seu acervo pessoal, que só cresce.</p>
+    <p class="micro"><b>Formato:</b> aplicação web com acesso vitalício. Abre no celular, no computador
+      e no tablet, funciona sem instalar nada e imprime em PDF com um clique.</p>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="s-navy">
+  <div class="wrap center">
+    <p class="eyebrow rv">O que você recebe hoje</p>
+    <h2 class="rv">Tudo isso entra na sua conta <span class="yi">em 2 minutos</span></h2>
+    <ul class="checks stack rv">
+      <li><span class="ic">✅</span><span><b class="y">Biblioteca com 54 esboços completos</b> — cada um com mensagem central, 3 pontos desenvolvidos, referências cruzadas e nota de cuidado pastoral. Busca por livro da Bíblia, tema ou ocasião.</span><span class="val">R$ 97</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Método MESA guiado dentro da ferramenta</b> — ela faz as 4 perguntas certas, você responde, e o esboço sai montado. Sem template em branco.</span><span class="val">R$ 67</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Bancos de aberturas, ilustrações e apelos</b> classificados por tema, que encaixam em qualquer mensagem — inclusive nas que você já prega.</span><span class="val">R$ 47</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Troca de peças com um clique</b>: não gostou da abertura, da ilustração ou do apelo? Troca. São <b>466.560 combinações</b> — você nunca repete a mesma mensagem.</span><span class="val">R$ 37</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Pacote Ocasiões Difíceis</b>: funeral (inclusive de criança), casamento, Santa Ceia, batismo, aniversário da igreja, Natal, Páscoa, Dia das Mães e dos Pais.</span><span class="val">R$ 57</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Meus Esboços</b> — salve, edite e imprima os seus. O que você escrever fica guardado e vira o seu acervo pessoal.</span><span class="val">R$ 37</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Planner de 12 semanas</b> — planeje o trimestre inteiro numa tarde e nunca mais comece a semana do zero.</span><span class="val">R$ 27</span></li>
+      <li><span class="ic">✅</span><span><b class="y">Acesso vitalício</b> — paga uma vez, usa pelo resto do ministério. Sem mensalidade.</span><span class="val">—</span></li>
+    </ul>
+    <p class="lede rv" style="margin-top:26px">Valor real do pacote: <s>R$ 369</s><br>
+      <b class="y" style="font-size:1.15em">Hoje, no lote de lançamento: R$ 27,60</b></p>
+    <div class="btn-wrap rv"><a href="#oferta" class="btn js-cta">QUERO ACESSO AGORA<small>12x de R$ 2,30 · acesso imediato</small></a></div>
+  </div>
+</section>
+
+<!-- ============ PROVA SOCIAL ============ -->
+<!-- OCULTA ATÉ HAVER DEPOIMENTO REAL.
+     Para ativar: remova este comentário e as 6 divs .slot-card,
+     colocando <img src="video/depoimento-1.jpg" alt="..."> no lugar de cada uma.
+     Nunca publicar com prova inventada.
+<!- - ============ PROVA SOCIAL (SLOTS) ============ - ->
+<section class="s-light">
+  <div class="wrap center">
+    <p class="eyebrow">Quem já está usando</p>
+    <h2>O que mudou no domingo deles</h2>
+    <div class="proof">
+      <div class="slot-card"><b>Slot de depoimento 1</b><span>Print real de WhatsApp / Instagram.<br>Substituir antes de publicar.</span></div>
+      <div class="slot-card"><b>Slot de depoimento 2</b><span>Print real de WhatsApp / Instagram.<br>Substituir antes de publicar.</span></div>
+      <div class="slot-card"><b>Slot de depoimento 3</b><span>Print real de WhatsApp / Instagram.<br>Substituir antes de publicar.</span></div>
+      <div class="slot-card"><b>Slot de depoimento 4</b><span>Vídeo curto ou print de área de membros.<br>Substituir antes de publicar.</span></div>
+      <div class="slot-card"><b>Slot de depoimento 5</b><span>Print real de WhatsApp / Instagram.<br>Substituir antes de publicar.</span></div>
+      <div class="slot-card"><b>Slot de depoimento 6</b><span>Print real de WhatsApp / Instagram.<br>Substituir antes de publicar.</span></div>
+    </div>
+    <p class="micro" style="margin-top:22px;max-width:620px;margin-left:auto;margin-right:auto">
+      ⚠️ <b>Não publicar com esses blocos vazios.</b> Use apenas depoimentos reais de alunos reais —
+      depoimento inventado é o caminho mais curto para chargeback, denúncia e conta de anúncio bloqueada.</p>
+  </div>
+</section>
+
+-->
+
+<!-- ============ PARA QUEM ============ -->
+<section class="s-off">
+  <div class="wrap center">
+    <h2>Isso é pra você?</h2>
+    <div class="two">
+      <div class="box yes"><h3>✔ É para você se…</h3><ul>
+        <li>Você prega — do púlpito, da célula, do culto de jovens ou da EBD</li>
+        <li>Está começando e ainda não tem estrutura própria</li>
+        <li>Já prega há anos, mas gasta tempo demais preparando</li>
+        <li>É obreiro, diácono ou líder que às vezes é chamado de última hora</li>
+        <li>Quer parar de repetir os mesmos cinco textos de sempre</li>
+        <li>Trabalha fora e prepara mensagem de madrugada</li>
+      </ul></div>
+      <div class="box no"><h3>✕ Não é para você se…</h3><ul>
+        <li>Você quer diploma reconhecido pelo MEC — não é isso que vendemos aqui</li>
+        <li>Procura formação teológica acadêmica de vários anos</li>
+        <li>Quer copiar e colar sem adaptar para a sua igreja</li>
+        <li>Acha que preparo é falta de dependência do Espírito</li>
+        <li>Não pretende abrir o material depois de comprar</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="s-navy" id="oferta">
+  <div class="wrap center">
+    <p class="eyebrow rv">Lote de lançamento</p>
+    <h2 class="rv">Menos do que você gasta<br><span class="yi">num lanche na saída do culto</span></h2>
+    <div class="price-card rv">
+      <p class="kicker">Arsenal do Pregador — Acesso vitalício</p>
+      <p class="was">De <s>R$ 97,00</s> por apenas</p>
+      <p class="parcela"><em>12x de</em><b>R$ 2,30</b></p>
+      <p class="avista">ou <b>R$ 27,60</b> à vista no Pix ou cartão</p>
+      <div class="btn-wrap"><a href="#" class="btn js-checkout">COMPRAR AGORA<small>Acesso liberado na hora</small></a></div>
+      <p class="micro" style="color:#666">Restam <b id="vagas2">100</b> vagas neste lote.<br>
+        No próximo lote o valor volta para R$ 97.</p>
+      <div class="seals"><span>🔒 Pagamento seguro</span><span>💳 Pix · Cartão · Boleto</span><span>↩️ 7 dias de garantia</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section class="s-dark">
+  <div class="wrap narrow guarantee">
+    <div class="badge"><b>7</b><span>Dias de garantia</span></div>
+    <div class="txt">
+      <h2 style="font-size:clamp(22px,3.6vw,30px)">O risco é todo meu</h2>
+      <p>Entre, baixe tudo, use um esboço no próximo domingo. Se em <b class="y">7 dias</b> você
+        achar que não valeu, responde o e-mail de acesso escrevendo uma palavra: <b>"devolver"</b>.</p>
+      <p style="margin:0">Devolvemos os R$ 27,60 integralmente, sem pergunta, sem formulário,
+        sem tentativa de te convencer do contrário. <b>E o que você já baixou continua seu.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="s-light">
+  <div class="wrap center">
+    <p class="eyebrow">Antes de decidir</p>
+    <h2>Perguntas que sempre chegam</h2>
+    <div class="faq">
+      <details open><summary>Isso substitui a minha preparação e a oração?</summary>
+        <div class="a">Não, e não deve. O Arsenal cuida da <b>estrutura</b> — a parte mecânica que consome
+          suas horas. O tempo que você economiza organizando pontos é tempo que volta pra oração,
+          pro texto e pra sua igreja. Ferramenta não substitui chamado; ela libera o chamado.</div></details>
+      <details><summary>Os esboços são prontos mesmo ou é só um esqueleto?</summary>
+        <div class="a">Cada esboço vem com texto base, mensagem central, os 3 pontos desenvolvidos
+          com referências cruzadas, ilustração com aplicação e apelo — e, nas ocasiões delicadas,
+          uma nota de cuidado pastoral. Você adapta a linguagem e os exemplos para a realidade da
+          sua igreja; o trabalho pesado já está feito.</div></details>
+      <details><summary>Preciso de internet para usar?</summary>
+        <div class="a">Só para abrir a ferramenta a primeira vez. Depois disso ela funciona no
+          navegador, e os esboços que você salva ficam guardados no seu aparelho. Abra sempre em
+          uma aba própria do navegador para que o salvamento funcione.</div></details>
+      <details><summary>Serve para célula, EBD e culto de jovens?</summary>
+        <div class="a">Serve. O material é organizado por livro, tema e ocasião, então você monta
+          desde uma mensagem de 45 minutos até uma palavra de 10 minutos na célula.</div></details>
+      <details><summary>Vou receber diploma ou certificado?</summary>
+        <div class="a">O Arsenal do Pregador é um acervo prático, não um curso certificado.
+          A <b>Formação Teológica completa com os 5 certificados</b> é oferecida separadamente
+          logo após a compra, para quem quiser seguir nesse caminho. São <b>cursos livres</b> —
+          certificado de curso livre, sem reconhecimento do MEC.</div></details>
+      <details><summary>Sou iniciante. Consigo usar?</summary>
+        <div class="a">Foi desenhado pensando em quem está começando. O Método MESA tem 4 passos
+          e um template preenchível — você não precisa saber grego, hebraico nem homilética
+          para montar sua primeira mensagem estruturada ainda hoje.</div></details>
+      <details><summary>Como recebo o acesso?</summary>
+        <div class="a">Assim que o pagamento é aprovado, o acesso chega no e-mail cadastrado
+          na compra (no Pix e no cartão isso leva cerca de 2 minutos). É acesso vitalício:
+          paga uma vez, usa sempre, sem mensalidade.</div></details>
+      <details><summary>E se eu não gostar?</summary>
+        <div class="a">Você tem 7 dias de garantia incondicional. Responde o e-mail de acesso
+          com a palavra "devolver" e o valor volta integralmente.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FECHAMENTO ============ -->
+<section class="s-navy center">
+  <div class="wrap narrow">
+    <h2 class="rv">Domingo vem <span class="yi">de qualquer jeito</span></h2>
+    <p class="lede rv">A única pergunta é se você vai chegar nele na quinta-feira à noite
+      encarando uma página em branco — <b>de novo</b> — ou abrindo um arquivo onde a mensagem
+      já está esperando por você.</p>
+    <p class="lede rv"><b class="y">R$ 27,60. Uma vez. Para o resto do ministério.</b></p>
+    <div class="btn-wrap rv"><a href="#" class="btn js-checkout">SIM, QUERO ACESSO<small>12x de R$ 2,30 · 7 dias de garantia</small></a></div>
+    <p class="micro rv" style="margin-top:20px">
+      <b>P.S.:</b> o lote de 100 vagas a R$ 27,60 é de lançamento. Quando fechar,
+      o Arsenal volta para R$ 97 — e quem entrou hoje continua recebendo tudo,
+      pelo preço de hoje, para sempre.</p>
+  </div>
+</section>
+
+<!-- ============ STICKY CTA ============ -->
+<div class="sticky" id="sticky">
+  <a href="#" class="btn js-checkout">GARANTIR POR 12x R$ 2,30</a>
+  <p>Restam <b id="vagas3">100</b> vagas neste lote</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>ESCOLA DO PÚLPITO</b><br>
+      Formação prática para quem prega<br>
+      Suporte: <a href="mailto:contato@devstorm.io">contato@devstorm.io</a></p>
+    <p class="legal">
+      Os conteúdos aqui oferecidos são <b>cursos livres</b> de capacitação, nos termos da
+      legislação vigente, e os certificados emitidos são de curso livre — <b>não possuem
+      reconhecimento do MEC</b> e não equivalem a graduação, pós-graduação ou habilitação
+      ministerial oficial. Os resultados relatados são individuais e não representam garantia
+      de resultado para todos os alunos. Este site não é afiliado ao Facebook ou à Meta
+      Platforms Inc.
+    </p>
+    <p class="legal">Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ========================================================
+     CONFIGURAÇÃO — mexa só aqui
+     ======================================================== */
+  /* =========================================================
+     TROQUE ESTES QUATRO VALORES ANTES DE PUBLICAR
+     ========================================================= */
+  var CONFIG = {
+    // 1. Link do checkout da Kiwify. Produto > Checkout > "Link de checkout".
+    //    Formato: https://pay.kiwify.com.br/XXXXXXXX
+    CHECKOUT_URL: "https://pay.kiwify.com.br/SEU-CHECKOUT-AQUI",
+
+    // 2. Fim REAL do lote, horário de Brasília (AAAA-MM-DDTHH:MM:SS-03:00).
+    //    Contador não reseta por visita: quando chega a zero, zera pra todo mundo.
+    DEADLINE: "2026-08-17T23:59:59-03:00",
+
+    // 3. Vagas restantes do lote. Atualize conforme vender.
+    VAGAS: 100,
+
+    // 4. Pixel da Meta. Deixe "" para não carregar nada.
+    PIXEL_META: ""
+  };
+
+  /* ---- pixel da Meta (opcional) ---- */
+  if (CONFIG.PIXEL_META) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.PIXEL_META);
+    fbq('track', 'PageView');
+    document.querySelectorAll(".js-checkout").forEach(function(a){
+      a.addEventListener("click", function(){ fbq('track','InitiateCheckout'); });
+    });
+  }
+
+  /* ---- checkout ---- */
+  document.querySelectorAll(".js-checkout").forEach(function(a){
+    a.setAttribute("href", CONFIG.CHECKOUT_URL);
+    a.setAttribute("rel", "noopener");
+  });
+
+  /* ---- vagas ---- */
+  ["vagas","vagas2","vagas3"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.textContent = CONFIG.VAGAS;
+  });
+
+  /* ---- contador honesto: prazo fixo, não reseta por visita ---- */
+  var end = new Date(CONFIG.DEADLINE).getTime();
+  var u1 = document.getElementById("u1"), u2 = document.getElementById("u2"), u3 = document.getElementById("u3"),
+      l1 = document.getElementById("l1"), l2 = document.getElementById("l2"), l3 = document.getElementById("l3");
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function set(a,b,c,la,lb,lc){
+    u1.textContent = pad(a); u2.textContent = pad(b); u3.textContent = pad(c);
+    l1.textContent = la; l2.textContent = lb; l3.textContent = lc;
+  }
+  function tick(){
+    var diff = end - Date.now();
+    if (diff <= 0){ set(0,0,0,"Horas","Minutos","Segundos"); return; }
+    var s = Math.floor(diff / 1000);
+    if (s >= 86400){
+      // mais de um dia: dias / horas / minutos
+      set(Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60),
+          "Dias","Horas","Minutos");
+    } else {
+      // reta final: horas / minutos / segundos
+      set(Math.floor(s/3600), Math.floor(s%3600/60), s%60,
+          "Horas","Minutos","Segundos");
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---- animação de entrada ---- */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- barra fixa aparece depois do hero e some na seção de oferta ---- */
+  var sticky = document.getElementById("sticky"),
+      oferta = document.getElementById("oferta");
+  function onScroll(){
+    var past = window.scrollY > window.innerHeight * 0.9;
+    var atOffer = oferta.getBoundingClientRect().top < window.innerHeight &&
+                  oferta.getBoundingClientRect().bottom > 0;
+    sticky.classList.toggle("on", past && !atOffer);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
